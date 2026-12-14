@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLxR Studio</title>
+<style>
+:root {
+  --bg: #F3F2EF;
+  --bg-elevated: #FFFFFF;
+  --panel: rgba(251, 250, 248, 0.88);
+  --panel-solid: #FBFAF8;
+  --ink: #1C1B18;
+  --muted: #5C5850;
+  --line: rgba(28, 27, 24, 0.12);
+  --line-strong: rgba(28, 27, 24, 0.22);
+  --accent: #F49200;
+  --accent-hover: #DF8400;
+  --accent-ink: #1A1100;
+  --soft: rgba(244, 146, 0, 0.14);
+  --seg-bg: rgba(28, 27, 24, 0.06);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.2), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141312;
+    --bg-elevated: #242320;
+    --panel: rgba(31, 30, 27, 0.86);
+    --panel-solid: #1F1E1B;
+    --ink: #F2EFEA;
+    --muted: #A6A198;
+    --line: rgba(255, 255, 255, 0.11);
+    --line-strong: rgba(255, 255, 255, 0.2);
+    --accent: #F49200;
+    --accent-hover: #FF9F14;
+    --accent-ink: #1A1100;
+    --soft: rgba(244, 146, 0, 0.18);
+    --seg-bg: rgba(255, 255, 255, 0.08);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141312;
+  --bg-elevated: #242320;
+  --panel: rgba(31, 30, 27, 0.86);
+  --panel-solid: #1F1E1B;
+  --ink: #F2EFEA;
+  --muted: #A6A198;
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --accent: #F49200;
+  --accent-hover: #FF9F14;
+  --accent-ink: #1A1100;
+  --soft: rgba(244, 146, 0, 0.18);
+  --seg-bg: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13.5px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .row:focus-visible, .sec:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Top Toolbar with macOS Vibrancy */
+header.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+header.top h1 {
+  font-size: 15px;
+  margin: 0 auto 0 0;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: block;
+}
+
+.h-logo-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 2px;
+}
+
+.h-logo {
+  width: min(290px, 100%);
+  height: auto;
+  display: block;
+}
+
+.h-logo .wordmark {
+  fill: var(--ink);
+}
+
+.bt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.bt small {
+  font-size: 11.5px;
+  font-weight: 450;
+  color: var(--muted);
+}
+
+.meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.meta input {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  width: 142px;
+  min-height: 30px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.meta input:hover {
+  border-color: var(--line-strong);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  padding: 6px 12px;
+  min-height: 30px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--panel-solid);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.btn.icon-only {
+  padding: 6px 9px;
+  min-width: 32px;
+}
+
+.btn.white {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn.main {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn.main:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: transparent;
+}
+
+.btn.danger {
+  color: #C9342B;
+  border-color: rgba(201, 52, 43, 0.25);
+  background: rgba(201, 52, 43, 0.06);
+  box-shadow: none;
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: rgba(201, 52, 43, 0.14);
+  border-color: rgba(201, 52, 43, 0.4);
+}
+
+:root[data-theme="dark"] .btn.danger {
+  color: #FF6961;
+  border-color: rgba(255, 105, 97, 0.28);
+  background: rgba(255, 105, 97, 0.1);
+}
+
+/* Segmented Controls (Apple HIG) */
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--seg-bg);
+  border: 1px solid var(--line);
+}
+
+.seg .btn {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  min-height: 24px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: 6px;
+}
+
+.seg .btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: transparent;
+}
+
+.seg .btn.on {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px var(--line);
+}
+
+/* Main 3-Column Studio Workspace */
+main.app {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr) 340px;
+  gap: 12px;
+  padding: 12px;
+  height: calc(100vh - 58px);
+  min-height: 520px;
+  transition: grid-template-columns 0.22s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+main.app.focus {
+  grid-template-columns: 0 minmax(0, 1fr) 0;
+  gap: 0;
+}
+
+main.app.focus > .col:first-child,
+main.app.focus > .col:last-child {
+  overflow: hidden;
+  border: 0;
+  visibility: hidden;
+}
+
+.col {
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: auto;
+  min-height: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.col > h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 650;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2;
+}
+
+/* Left Panel: Tools & Hierarchy Tree */
+.tool {
+  position: relative;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+
+.tool .btn {
+  width: 100%;
+  justify-content: flex-start;
+  font-weight: 550;
+}
+
+.menu {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 94px;
+  z-index: 15;
+  background: var(--panel-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 360px;
+  overflow: auto;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu .hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 8px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.menu .hd .mclose {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+}
+
+.menu .hd .mclose:hover {
+  background: var(--seg-bg);
+  color: var(--ink);
+}
+
+.menu button.item {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12.5px;
+  transition: background-color 0.1s ease;
+}
+
+.menu button.item:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.menu button.item:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.menu code {
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.menu small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.menu .tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.menu .tabs button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.menu .tabs button.on {
+  background: var(--panel-solid);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.menu .gh {
+  padding: 10px 12px 4px;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.tree {
+  padding: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  min-height: 28px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.row:hover {
+  background: var(--soft);
+}
+
+.row.sel {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.row code {
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.row .x {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.65;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.row .x:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.empty {
+  padding: 20px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Center Canvas & Viewport Bar */
+.vp {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.vp input {
+  width: 68px;
+  padding: 4px 7px;
+  min-height: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-wrap {
+  padding: 16px;
+  min-height: calc(100% - 46px);
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  margin: 0 auto;
+  width: 100%;
+  background: #FFFFFF;
+  color: #111111;
+  min-height: 440px;
+  flex: 1;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-md);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  overflow: auto;
+  transition: width 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.stage h1, .stage h2, .stage h3, .stage h4, .stage h5, .stage h6, .stage p, .stage blockquote, .stage figure, .stage ul, .stage ol {
+  margin: 0;
+}
+
+.stage .pv {
+  position: relative;
+  outline: 1px dashed rgba(0, 0, 0, 0.32);
+  outline-offset: -1px;
+  cursor: pointer;
+  margin: 4px;
+  transition: outline-color 0.12s ease;
+}
+
+.stage .pv:hover {
+  outline-color: rgba(244, 146, 0, 0.75);
+}
+
+.stage .pv.sel {
+  outline: 2px solid #F49200;
+  outline-offset: -2px;
+}
+
+.stage .pv.em {
+  min-height: 44px;
+}
+
+.stage .tg {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #F49200;
+  color: #1A1100;
+  font: 600 10.5px/16px "SF Mono", ui-monospace, Menlo, monospace;
+  padding: 0 6px;
+  border-bottom-right-radius: 4px;
+  z-index: calc(var(--d, 0) + 1);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.stage .pv.sel > .tg {
+  opacity: 1;
+  z-index: 99;
+}
+
+/* Right Panel: Inspector */
+.insp {
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.insp-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.insp h3 {
+  margin: 0;
+  font: 650 14px "SF Mono", ui-monospace, Menlo, monospace;
+  color: var(--ink);
+}
+
+.bp-bar {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.bp-bar .bp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bp-bar .seg {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.bp-bar .seg .btn {
+  padding: 4px 4px;
+  font-size: 11.5px;
+  position: relative;
+}
+
+.bp-bar .seg .btn.has-ov::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.bp-hint {
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bp-reset {
+  border: 0;
+  background: none;
+  color: var(--accent-hover);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.f {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.f label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.f input[type=text], .f select, .f textarea {
+  width: 100%;
+  padding: 6px 8px;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 12.5px;
+  transition: border-color 0.15s ease;
+}
+
+.f input[type=text]:hover, .f select:hover, .f textarea:hover {
+  border-color: var(--line-strong);
+}
+
+.g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.g2 .full {
+  grid-column: 1 / -1;
+}
+
+.fx {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.fxh {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.ig {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ib {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+  padding: 0;
+  color: var(--ink);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.ib:hover {
+  border-color: var(--accent);
+}
+
+.ib.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.sec {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sec:hover {
+  border-color: var(--line-strong);
+}
+
+.sec svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+
+.sec.closed svg {
+  transform: rotate(-90deg);
+}
+
+.g2.closed {
+  display: none;
+}
+
+/* Modals (Sheets) */
+.ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
+}
+
+.ov[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--panel-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: min(720px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal.pref {
+  width: min(420px, 100%);
+}
+
+.modal.help {
+  width: min(600px, 100%);
+}
+
+.hbody {
+  padding: 18px 20px;
+  overflow: auto;
+  display: grid;
+  gap: 16px;
+  line-height: 1.55;
+  font-size: 13.5px;
+}
+
+.hbody .h-intro {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  border: 1px solid rgba(244, 146, 0, 0.25);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.h-steps {
+  display: grid;
+  gap: 12px;
+}
+
+.h-step {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.h-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.h-step strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 650;
+  margin-bottom: 2px;
+}
+
+.h-step span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.h-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.h-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.h-key kbd {
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.h-flex-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+
+.h-flex-box h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.h-flex-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.h-flex-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.h-flex-demo {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+
+.h-flex-demo-title {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.h-flex-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.h-flex-diagram text {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+.h-flex-diagram code-lbl {
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+}
+
+.pbody {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.modal .bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.modal .bar h2 {
+  margin: 0 auto 0 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.modal textarea {
+  margin: 16px;
+  flex: 1;
+  min-height: 320px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 12px;
+  font: 12.5px/1.55 "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+.modal p {
+  margin: 0 16px 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Subtle Floating Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--ink);
+  color: var(--bg-elevated);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 550;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 900px) {
+  main.app {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .col {
+    max-height: none;
+  }
+  .stage {
+    min-height: 280px;
+  }
+  main.app.focus {
+    grid-template-columns: 1fr;
+  }
+  main.app.focus > .col:first-child,
+  main.app.focus > .col:last-child {
+    height: 0;
+    min-height: 0;
+  }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">
+    <svg class="brand-badge" viewBox="80.19 315.35 161.3 161.3" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FLxR Studio">
+      <defs>
+        <linearGradient id="flxrBadgeGrad" x1="160.84" y1="476.65" x2="160.84" y2="315.35" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#f7ad00"/>
+          <stop offset="1" stop-color="#ef7a19"/>
+        </linearGradient>
+      </defs>
+      <rect fill="url(#flxrBadgeGrad)" x="80.19" y="315.35" width="161.3" height="161.3" rx="23.69" ry="23.69"/>
+      <rect fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="6.74" x="104.43" y="359.6" width="29.68" height="76.9"/>
+      <rect fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="6.74" x="147.34" y="359.6" width="29.68" height="76.9"/>
+      <rect fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="6.74" x="190.25" y="359.6" width="29.68" height="76.9"/>
+    </svg>
+    <span class="bt">
+      <span data-i="FLxR Studio">FLxR Studio</span>
+      <small data-i="Générateur de structure HTML et CSS">Générateur de structure HTML et CSS</small>
+    </span>
+  </h1>
+  <label class="meta"><span data-i="Titre de la page">Titre de la page</span> <input id="pgTitle" type="text" value="Ma page"></label>
+  <label class="meta"><span data-i="Fichier CSS lié dans le head">Fichier CSS lié dans le head</span> <input id="cssName" type="text" value="style.css"></label>
+  <button class="btn icon-only" id="bUndo" data-it="Annuler (Ctrl+Z)" data-ial="Annuler (Ctrl+Z)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+  </button>
+  <button class="btn icon-only" id="bRedo" data-it="Rétablir (Ctrl+Maj+Z)" data-ial="Rétablir (Ctrl+Maj+Z)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+  </button>
+  <button class="btn" id="bHelp" data-i="Aide">Aide</button>
+  <button class="btn" id="bPref" data-i="Préférences">Préférences</button>
+  <button class="btn main" id="bHtml" data-i="Exporter le HTML">Exporter le HTML</button>
+  <button class="btn white" id="bCss" data-i="Exporter le CSS">Exporter le CSS</button>
+</header>
+
+<main class="app">
+  <section class="col" aria-label="Structure">
+    <div class="tool">
+      <button class="btn" id="bIns">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span data-i="+ Insérer une boîte">Insérer une boîte</span>
+      </button>
+      <button class="btn" id="bCon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+        <span data-i="+ Insérer du contenu">Insérer du contenu</span>
+      </button>
+      <div class="menu" id="menu" role="menu" hidden></div>
+    </div>
+    <div class="tree" id="tree" role="tree"></div>
+  </section>
+
+  <section class="col" aria-label="Aperçu">
+    <div class="vp">
+      <button class="btn" id="bSide" type="button"></button>
+      <span data-i="Largeur d’écran">Largeur d’écran</span>
+      <div class="seg" role="group" aria-label="Préréglages de largeur">
+        <button class="btn vb" data-w="375" title="375 px" data-i="Mobile">Mobile</button>
+        <button class="btn vb" data-w="768" title="768 px" data-i="Tablette">Tablette</button>
+        <button class="btn vb" data-w="1024" title="1024 px" data-i="Portable">Portable</button>
+        <button class="btn vb" data-w="1440" title="1440 px" data-i="Bureau">Bureau</button>
+        <button class="btn vb" data-w="0" data-i="Pleine">Pleine</button>
+      </div>
+      <input id="vw" type="number" min="200" max="2400" step="10" placeholder="auto" aria-label="Largeur en pixels" data-ial="Largeur en pixels"><span>px</span>
+    </div>
+    <div class="stage-wrap"><div class="stage" id="stage"></div></div>
+  </section>
+
+  <section class="col" aria-label="Propriétés">
+    <h2 data-i="Propriétés">Propriétés</h2>
+    <div class="insp" id="insp"></div>
+  </section>
+</main>
+
+<div class="ov" id="ovp" role="dialog" aria-modal="true" hidden>
+  <div class="modal pref">
+    <div class="bar"><h2 data-i="Préférences">Préférences</h2><button class="btn" id="px" data-i="Fermer">Fermer</button></div>
+    <div class="pbody">
+      <div class="f"><label data-i="Thème">Thème</label><div class="seg" id="segTheme"></div></div>
+      <div class="f"><label data-i="Langue">Langue</label><div class="seg" id="segLang"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovh" role="dialog" aria-modal="true" hidden>
+  <div class="modal help">
+    <div class="bar"><h2 data-i="Guide d’utilisation — FLxR Studio">Guide d’utilisation — FLxR Studio</h2><button class="btn" id="hx" data-i="Fermer">Fermer</button></div>
+    <div class="hbody" id="hbody"></div>
+  </div>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" hidden>
+  <div class="modal">
+    <div class="bar"><h2 id="mt"></h2><button class="btn main" id="mc" data-i="Copier">Copier</button><button class="btn" id="mx" data-i="Fermer">Fermer</button></div>
+    <textarea id="ma" readonly spellcheck="false"></textarea>
+    <p id="mh"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var LANG = 'fr', THEME = 'auto', PREVTITLE = 'Ma page';
+try {
+  LANG = localStorage.getItem('dpi-lang') || 'fr';
+  THEME = localStorage.getItem('dpi-theme') || 'auto';
+} catch (e) {}
+
+var DICT = [
+  ['FLxR Studio', 'FLxR Studio', 'FLxR Studio'],
+  ['Générateur de structure HTML et CSS', 'HTML and CSS structure generator', 'Gerador de estrutura HTML e CSS'],
+  ['Titre de la page', 'Page title', 'Título da página'],
+  ['Fichier CSS lié dans le head', 'CSS file linked in the head', 'Arquivo CSS vinculado no head'],
+  ['Annuler (Ctrl+Z)', 'Undo (Ctrl+Z)', 'Desfazer (Ctrl+Z)'],
+  ['Rétablir (Ctrl+Maj+Z)', 'Redo (Ctrl+Shift+Z)', 'Refazer (Ctrl+Shift+Z)'],
+  ['Exporter le HTML', 'Export HTML', 'Exportar HTML'],
+  ['Exporter le CSS', 'Export CSS', 'Exportar CSS'],
+  ['Aide', 'Help', 'Ajuda'],
+  ['Guide d’utilisation — FLxR Studio', 'User Guide — FLxR Studio', 'Guia de Uso — FLxR Studio'],
+  ['Préférences', 'Preferences', 'Preferências'],
+  ['+ Insérer une boîte', 'Insert a box', 'Inserir uma caixa'],
+  ['+ Insérer du contenu', 'Insert content', 'Inserir conteúdo'],
+  ['Largeur d’écran', 'Screen width', 'Largura da tela'],
+  ['Mobile', 'Mobile', 'Celular'],
+  ['Tablette', 'Tablet', 'Tablet'],
+  ['Portable', 'Laptop', 'Notebook'],
+  ['Bureau', 'Desktop', 'Desktop'],
+  ['Pleine', 'Full', 'Total'],
+  ['Largeur en pixels', 'Width in pixels', 'Largura em pixels'],
+  ['Propriétés', 'Properties', 'Propriedades'],
+  ['Copier', 'Copy', 'Copiar'],
+  ['Copié dans le presse-papiers', 'Copied to clipboard', 'Copiado para a área de transferência'],
+  ['Fermer', 'Close', 'Fechar'],
+  ['Sélectionné : Ctrl+C', 'Selected: Ctrl+C', 'Selecionado: Ctrl+C'],
+  ['Thème', 'Theme', 'Tema'],
+  ['Langue', 'Language', 'Idioma'],
+  ['Automatique', 'Auto', 'Automático'],
+  ['Clair', 'Light', 'Claro'],
+  ['Sombre', 'Dark', 'Escuro'],
+  ['Enregistrez ce code dans index.html, à côté de {css} (déjà lié dans le head).', 'Save this code as index.html, next to {css} (already linked in the head).', 'Salve este código como index.html, ao lado de {css} (já vinculado no head).'],
+  ['Enregistrez ce code dans {css}, à côté de index.html.', 'Save this code as {css}, next to index.html.', 'Salve este código como {css}, ao lado de index.html.'],
+  ['<!-- Insérez d’abord la boîte html -->', '<!-- Insert the html box first -->', '<!-- Insira primeiro a caixa html -->'],
+  ['Ma page', 'My page', 'Minha página'],
+  ['déjà présent', 'already present', 'já existe'],
+  ['ajoutez html d’abord', 'add html first', 'adicione o html primeiro'],
+  ['ajoutez body d’abord', 'add body first', 'adicione o body primeiro'],
+  ['sélectionnez une liste', 'select a list', 'selecione uma lista'],
+  ['Aucune boîte. Insérez la boîte html pour commencer.', 'No boxes yet. Insert the html box to get started.', 'Nenhuma caixa. Insira a caixa html para começar.'],
+  ['Supprimer cette boîte et son contenu', 'Delete this box and its contents', 'Excluir esta caixa e seu conteúdo'],
+  ['Supprimer', 'Delete', 'Excluir'],
+  ['L’aperçu apparaîtra ici.', 'The preview will appear here.', 'A pré-visualização aparecerá aqui.'],
+  ['Sélectionnez une boîte pour modifier sa structure.', 'Select a box to edit its layout.', 'Selecione uma caixa para editar seu layout.'],
+  ['Point de rupture (Responsive)', 'Breakpoint (Responsive)', 'Ponto de quebra (Responsivo)'],
+  ['Base (toutes largeurs)', 'Base (all widths)', 'Base (todas as larguras)'],
+  ['Réinitialiser ce format', 'Reset this breakpoint', 'Redefinir este formato'],
+  ['Hérite de Base sauf surcharge', 'Inherits from Base unless overridden', 'Herda de Base salvo substituição'],
+  ['Nom de classe', 'Class name', 'Nome da classe'],
+  ['Texte', 'Text', 'Texto'],
+  ['Disposition', 'Layout', 'Layout'],
+  ['Dimensions', 'Dimensions', 'Dimensões'],
+  ['Positionnement', 'Positioning', 'Posicionamento'],
+  ['colonnes grille', 'grid columns', 'colunas da grade'],
+  ['lignes grille', 'grid rows', 'linhas da grade'],
+  ['style de liste', 'list style', 'estilo da lista'],
+  ['largeur', 'width', 'largura'],
+  ['largeur max.', 'max-width', 'largura máx.'],
+  ['largeur min.', 'min-width', 'largura mín.'],
+  ['hauteur', 'height', 'altura'],
+  ['hauteur min.', 'min-height', 'altura mín.'],
+  ['hauteur max.', 'max-height', 'altura máx.'],
+  ['marge intérieure', 'padding', 'espaçamento interno'],
+  ['marge extérieure', 'margin', 'margem externa'],
+  ['débordement', 'overflow', 'estouro (overflow)'],
+  ['position', 'position', 'posição'],
+  ['haut (top)', 'top', 'topo (top)'],
+  ['droite (right)', 'right', 'direita (right)'],
+  ['bas (bottom)', 'bottom', 'baixo (bottom)'],
+  ['gauche (left)', 'left', 'esquerda (left)'],
+  ['ordre z (z-index)', 'z-index', 'z-index'],
+  ['source', 'source', 'origem'],
+  ['texte alternatif', 'alt text', 'texto alternativo'],
+  ['lien', 'link', 'link'],
+  ['indication', 'placeholder', 'texto de ajuda'],
+  ['adresse', 'address', 'endereço'],
+  ['retour à la ligne', 'wrapping', 'quebra de linha'],
+  ['direction', 'direction', 'direção'],
+  ['Élément flex (enfant d’un conteneur flex)', 'Flex item (child of a flex container)', 'Item flex (filho de um contêiner flex)'],
+  ['Insérer dans : ', 'Insert into: ', 'Inserir em: '],
+  ['Commencez par html', 'Start with html', 'Comece pelo html'],
+  ['Boîtes', 'Boxes', 'Caixas'],
+  ['Contenu', 'Content', 'Conteúdo'],
+  ['Racine du document', 'Document root', 'Raiz do documento'],
+  ['Contenu visible', 'Visible content', 'Conteúdo visível'],
+  ['En-tête', 'Header', 'Cabeçalho'],
+  ['Navigation (liste de 4 liens)', 'Navigation (list of 4 links)', 'Navegação (lista de 4 links)'],
+  ['Contenu principal', 'Main content', 'Conteúdo principal'],
+  ['Section', 'Section', 'Seção'],
+  ['Article', 'Article', 'Artigo'],
+  ['Contenu secondaire', 'Secondary content', 'Conteúdo secundário'],
+  ['Pied de page', 'Footer', 'Rodapé'],
+  ['Boîte générique', 'Generic box', 'Caixa genérica'],
+  ['Titre H1', 'Heading H1', 'Título H1'],
+  ['Titre H2', 'Heading H2', 'Título H2'],
+  ['Titre H3', 'Heading H3', 'Título H3'],
+  ['Titre H4', 'Heading H4', 'Título H4'],
+  ['Titre H5', 'Heading H5', 'Título H5'],
+  ['Titre H6', 'Heading H6', 'Título H6'],
+  ['Paragraphe', 'Paragraph', 'Parágrafo'],
+  ['Citation', 'Quote', 'Citação'],
+  ['Texte en ligne', 'Inline text', 'Texto em linha'],
+  ['Gras', 'Bold', 'Negrito'],
+  ['Italique', 'Italic', 'Itálico'],
+  ['Petit texte', 'Small text', 'Texto pequeno'],
+  ['Code', 'Code', 'Código'],
+  ['Bloc préformaté', 'Preformatted block', 'Bloco pré-formatado'],
+  ['Listes, tableaux, dépliants', 'Lists, tables, disclosure', 'Listas, tabelas, expansíveis'],
+  ['Liste à puces', 'Bulleted list', 'Lista com marcadores'],
+  ['Liste numérotée', 'Numbered list', 'Lista numerada'],
+  ['Élément (dans une liste)', 'Item (in a list)', 'Item (em uma lista)'],
+  ['Tableau 2×2', '2×2 table', 'Tabela 2×2'],
+  ['Dépliant', 'Disclosure', 'Expansível'],
+  ['Médias', 'Media', 'Mídia'],
+  ['Image', 'Image', 'Imagem'],
+  ['Logo', 'Logo', 'Logo'],
+  ['Image avec légende', 'Image with caption', 'Imagem com legenda'],
+  ['Vidéo', 'Video', 'Vídeo'],
+  ['Audio', 'Audio', 'Áudio'],
+  ['Contenu intégré', 'Embedded content', 'Conteúdo incorporado'],
+  ['Liens, formulaires, séparateur', 'Links, forms, separator', 'Links, formulários, separador'],
+  ['Lien', 'Link', 'Link'],
+  ['Bouton', 'Button', 'Botão'],
+  ['Étiquette de champ', 'Field label', 'Rótulo de campo'],
+  ['Champ de saisie', 'Input field', 'Campo de entrada'],
+  ['Zone de texte', 'Text area', 'Área de texto'],
+  ['Ligne de séparation', 'Separator line', 'Linha separadora'],
+  ['Titre principal', 'Main title', 'Título principal'],
+  ['Sous-titre', 'Subtitle', 'Subtítulo'],
+  ['Titre de section', 'Section title', 'Título da seção'],
+  ['Une citation marquante.', 'A striking quote.', 'Uma citação marquante.'],
+  ['Texte important', 'Important text', 'Texto importante'],
+  ['Texte accentué', 'Emphasized text', 'Texto enfatizado'],
+  ['Texte préformaté', 'Preformatted text', 'Texto pré-formatado'],
+  ['Élément de liste', 'List item', 'Item da lista'],
+  ['Titre', 'Title', 'Título'],
+  ['Cellule', 'Cell', 'Célula'],
+  ['Titre à déplier', 'Title to expand', 'Título para expandir'],
+  ['Contenu masqué.', 'Hidden content.', 'Conteúdo oculto.'],
+  ['Un lien', 'A link', 'Um link'],
+  ['Un bouton', 'A button', 'Um botão'],
+  ['Étiquette', 'Label', 'Rótulo'],
+  ['Légende de l’image', 'Image caption', 'Legenda da imagem'],
+  ['Lien 1', 'Link 1', 'Link 1'],
+  ['Lien 2', 'Link 2', 'Link 2'],
+  ['Lien 3', 'Link 3', 'Link 3'],
+  ['Lien 4', 'Link 4', 'Link 4'],
+  ['Description de l’image', 'Image description', 'Descrição da imagem'],
+  ['Votre texte', 'Your text', 'Seu texto'],
+  ['Votre message', 'Your message', 'Sua mensagem'],
+  ['VIDÉO', 'VIDEO', 'VÍDEO'],
+  ['IMAGE', 'IMAGE', 'IMAGEM'],
+  ['Masquer les panneaux', 'Hide side panels', 'Ocultar painéis'],
+  ['Afficher les panneaux', 'Show side panels', 'Mostrar painéis'],
+  ['largeur (fraction du parent)', 'width (fraction of parent)', 'largura (fração do pai)'],
+  ['FLxR Studio est un outil dédié à la création du squelette structurel HTML et CSS d’une page Web. Concentrez-vous sur l’architecture sémantique, les dimensions et la mise en page Flexbox avant d’appliquer votre habillage graphique.', 'FLxR Studio is dedicated to building the structural HTML and CSS skeleton of a web page. Focus on semantic architecture, dimensions, and Flexbox layout before applying visual styling.', 'O FLxR Studio é dedicado à criação do esqueleto estrutural HTML e CSS de uma página Web. Concentre-se na arquitetura semântica, dimensões e layout Flexbox antes de aplicar o visual.'],
+  ['1. Construire l’arborescence', '1. Build the DOM tree', '1. Construir a árvore DOM'],
+  ['Utilisez « Insérer une boîte » et « Insérer du contenu » à gauche, ou double-cliquez directement dans une boîte de l’aperçu pour y ajouter des balises sémantiques (header, main, section, article, nav, etc.).', 'Use "Insert a box" and "Insert content" on the left, or double-click any box in the preview to add semantic tags (header, main, section, article, nav, etc.).', 'Use "Inserir uma caixa" e "Inserir conteúdo" à esquerda, ou dê um duplo clique em qualquer caixa na pré-visualização para adicionar tags semânticas (header, main, section, article, nav, etc.).'],
+  ['2. Organiser la mise en page Flexbox', '2. Configure Flexbox layout', '2. Configurar o layout Flexbox'],
+  ['Sélectionnez un conteneur dans l’arbre ou sur la scène, puis choisissez display: flex (ou grid) dans l’inspecteur à droite pour piloter visuellement la direction, l’alignement, le retour à la ligne et la largeur relative de chaque enfant.', 'Select a container in the tree or canvas, then choose display: flex (or grid) in the right inspector to visually control direction, alignment, wrapping, and each child’s relative width.', 'Selecione um contêiner na árvore ou na tela e escolha display: flex (ou grid) no inspetor à direita para controlar direção, alinhamento, quebra de linha e largura relativa de cada filho.'],
+  ['3. Adapter aux largeurs d’écran (Responsive)', '3. Adapt to screen widths (Responsive)', '3. Adaptar às larguras de tela (Responsivo)'],
+  ['Basculez entre Mobile, Tablette, Portable, Bureau et Pleine largeur dans la barre supérieure, ou sélectionnez un point de rupture (≤ 1024px, ≤ 768px, ≤ 480px) dans l’inspecteur pour surcharger le comportement Flexbox sur mobile.', 'Switch between Mobile, Tablet, Laptop, Desktop, and Full width in the top bar, or select a breakpoint (≤ 1024px, ≤ 768px, ≤ 480px) in the inspector to override Flexbox behavior on smaller screens.', 'Alterne entre Celular, Tablet, Notebook, Desktop e Total na barra superior, ou selecione um ponto de quebra (≤ 1024px, ≤ 768px, ≤ 480px) no inspetor para adaptar o Flexbox em telas menores.'],
+  ['4. Exporter un code propre et prêt à l’emploi', '4. Export clean, ready-to-use code', '4. Exportar código limpo e pronto para uso'],
+  ['Cliquez sur « Exporter le HTML » et « Exporter le CSS » pour récupérer votre squelette sémantique et sa feuille de style responsive avec les requêtes @media correspondantes.', 'Click "Export HTML" and "Export CSS" to copy your semantic skeleton and responsive stylesheet complete with matching @media queries.', 'Clique em "Exportar HTML" e "Exportar CSS" para copiar seu esqueleto semântico e sua folha de estilo responsiva com as regras @media correspondentes.'],
+  ['Comment fonctionne Flexbox ?', 'How does Flexbox work?', 'Como funciona o Flexbox?'],
+  ['Parent (conteneur) vs Enfants (éléments) : appliquez display: flex sur une boîte parente (ex. header, section, div) pour contrôler automatiquement la disposition de ses enfants directs.', 'Parent (container) vs Children (items): set display: flex on a parent box (e.g., header, section, div) to automatically control the layout of its direct children.', 'Pai (contêiner) vs Filhos (itens): aplique display: flex em uma caixa pai (ex.: header, section, div) para controlar automaticamente o layout de seus filhos diretos.'],
+  ['Direction (flex-direction) : choisissez row pour aligner les enfants côte à côte horizontalement, ou column pour les empiler verticalement.', 'Direction (flex-direction): choose row to place children side by side horizontally, or column to stack them vertically.', 'Direção (flex-direction): escolha row para alinhar os filhos lado a lado horizontalmente, ou column para empilhá-los verticalmente.'],
+  ['Axe principal (justify-content) : répartit l’espace le long de la direction choisie (début, centre, fin, ou espacement égal avec space-between / space-around).', 'Main axis (justify-content): distributes space along the chosen direction (start, center, end, or even spacing with space-between / space-around).', 'Eixo principal (justify-content): distribui o espaço ao longo da direção escolhida (início, centro, fim ou espaçamento igual com space-between / space-around).'],
+  ['Axe secondaire (align-items) : aligne les enfants perpendiculairement à la direction (ex. centrer verticalement les éléments d’un header).', 'Cross axis (align-items): aligns children perpendicular to the main direction (e.g., vertically centering items inside a header).', 'Eixo transversal (align-items): alinha os filhos perpendicularmente à direção principal (ex.: centralizar verticalmente itens em um header).'],
+  ['Retour à la ligne (flex-wrap) et largeur : activez wrap et attribuez une fraction de largeur (ex. 1/3 ou 1/2) aux enfants pour créer des grilles multi-colonnes fluides.', 'Wrapping (flex-wrap) & width: enable wrap and assign a width fraction (e.g., 1/3 or 1/2) to children to create fluid multi-column grids.', 'Quebra de linha (flex-wrap) e largura: ative wrap e atribua uma fração de largura (ex.: 1/3 ou 1/2) aos filhos para criar grades fluidas de várias colunas.'],
+  ['Exemple concret : 3 articles côte à côte sur Tablette, empilés sur Mobile', 'Practical example: 3 articles side by side on Tablet, stacked on Mobile', 'Exemplo prático: 3 artigos lado a lado no Tablet, empilhados no Celular'],
+  ['Tablette (768px) — direction : row', 'Tablet (768px) — direction: row', 'Tablet (768px) — direction: row'],
+  ['Mobile (≤ 480px) — direction : column', 'Mobile (≤ 480px) — direction: column', 'Celular (≤ 480px) — direction: column'],
+  ['Double-clic : insérer dans la boîte', 'Double-click: insert into box', 'Duplo clique: inserir na caixa'],
+  ['Ctrl/Cmd + Z : annuler', 'Ctrl/Cmd + Z: undo', 'Ctrl/Cmd + Z: desfazer'],
+  ['Échap : fermer les menus', 'Esc: close menus', 'Esc: fechar menus']
+];
+
+var T = { en: {}, pt: {} };
+DICT.forEach(function (r) { T.en[r[0]] = r[1]; T.pt[r[0]] = r[2]; });
+function L(s) { var d = T[LANG]; return d && d[s] !== undefined ? d[s] : s; }
+function LA(a) { var o = Object.assign({}, a || {}); ['alt', 'placeholder'].forEach(function (k) { if (o[k]) o[k] = L(o[k]); }); return o; }
+function LC() { return LANG === 'pt' ? 'pt-BR' : LANG; }
+
+var toastTimer = null;
+function showToast(msg) {
+  var el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+}
+
+function applyLang() {
+  document.documentElement.lang = LC();
+  document.title = L('FLxR Studio');
+  [].forEach.call(document.querySelectorAll('[data-i]'), function (e) { e.textContent = L(e.getAttribute('data-i')); });
+  [].forEach.call(document.querySelectorAll('[data-it]'), function (e) { e.title = L(e.getAttribute('data-it')); });
+  [].forEach.call(document.querySelectorAll('[data-ial]'), function (e) { e.setAttribute('aria-label', L(e.getAttribute('data-ial'))); });
+  var ti = document.getElementById('pgTitle');
+  if (ti && (!ti.value || ti.value === PREVTITLE)) ti.value = L('Ma page');
+  PREVTITLE = L('Ma page');
+  if (typeof updSide === 'function') updSide();
+}
+
+function setLang(l) {
+  LANG = l;
+  try { localStorage.setItem('dpi-lang', l); } catch (e) {}
+  applyLang();
+  document.getElementById('menu').hidden = true;
+  refresh(true);
+}
+
+function setTheme(v, quiet) {
+  THEME = v;
+  var r = document.documentElement;
+  if (v === 'auto') r.removeAttribute('data-theme');
+  else r.setAttribute('data-theme', v);
+  if (!quiet) { try { localStorage.setItem('dpi-theme', v); } catch (e) {} }
+}
+
+var TAGS = [
+  { t: "html", u: 1, d: "Racine du document" },
+  { t: "body", u: 1, d: "Contenu visible" },
+  { t: "header", u: 1, d: "En-tête" },
+  { t: "nav", d: "Navigation (liste de 4 liens)", s: { width: "100%" }, k: [{ t: "ul", s: { display: "flex", gap: "16px", "list-style": "none", padding: "0", margin: "0" }, k: [{ t: "li", k: [{ t: "a", x: "Lien 1", a: { href: "#" } }] }, { t: "li", k: [{ t: "a", x: "Lien 2", a: { href: "#" } }] }, { t: "li", k: [{ t: "a", x: "Lien 3", a: { href: "#" } }] }, { t: "li", k: [{ t: "a", x: "Lien 4", a: { href: "#" } }] }] }] },
+  { t: "main", u: 1, d: "Contenu principal" },
+  { t: "section", d: "Section" },
+  { t: "article", d: "Article" },
+  { t: "aside", d: "Contenu secondaire" },
+  { t: "footer", u: 1, d: "Pied de page" },
+  { t: "div", d: "Boîte générique" },
+  { t: "h1", u: 1, x: "Titre principal", d: "Titre" },
+  { t: "h2", x: "Sous-titre", d: "Sous-titre" },
+  { t: "p", x: "Un paragraphe de texte.", d: "Paragraphe" },
+  { t: "a", x: "Un lien", d: "Lien" },
+  { t: "button", x: "Un bouton", d: "Bouton" }
+];
+var TX = {};
+TAGS.forEach(function (g) { if (g.x) TX[g.t] = g; });
+function LI() { return { t: 'li', x: 'Élément de liste' }; }
+
+var CONTENT = [
+  { h: 'Texte' },
+  { t: 'h1', u: 1, x: 'Titre principal', d: 'Titre H1' },
+  { t: 'h2', x: 'Sous-titre', d: 'Titre H2' },
+  { t: 'h3', x: 'Titre de section', d: 'Titre H3' },
+  { t: 'h4', x: 'Titre H4', d: 'Titre H4' },
+  { t: 'h5', x: 'Titre H5', d: 'Titre H5' },
+  { t: 'h6', x: 'Titre H6', d: 'Titre H6' },
+  { t: 'p', x: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', d: 'Paragraphe' },
+  { t: 'blockquote', x: 'Une citation marquante.', d: 'Citation' },
+  { t: 'span', x: 'Texte en ligne', d: 'Texte en ligne' },
+  { t: 'strong', x: 'Texte important', d: 'Gras' },
+  { t: 'em', x: 'Texte accentué', d: 'Italique' },
+  { t: 'small', x: 'Petit texte', d: 'Petit texte' },
+  { t: 'code', x: 'code()', d: 'Code' },
+  { t: 'pre', x: 'Texte préformaté', d: 'Bloc préformaté' },
+  { h: 'Listes, tableaux, dépliants' },
+  { t: 'ul', d: 'Liste à puces', k: [LI(), LI(), LI()] },
+  { t: 'ol', d: 'Liste numérotée', k: [LI(), LI(), LI()] },
+  { t: 'li', x: 'Élément de liste', d: 'Élément (dans une liste)' },
+  { t: 'table', d: 'Tableau 2×2', k: [{ t: 'tr', k: [{ t: 'th', x: 'Titre' }, { t: 'th', x: 'Titre' }] }, { t: 'tr', k: [{ t: 'td', x: 'Cellule' }, { t: 'td', x: 'Cellule' }] }] },
+  { t: 'details', d: 'Dépliant', k: [{ t: 'summary', x: 'Titre à déplier' }, { t: 'p', x: 'Contenu masqué.' }] },
+  { h: 'Médias' },
+  { t: 'img', d: 'Image', a: { src: 'image.jpg', alt: 'Description de l’image' } },
+  { t: 'img', key: 'logo', cls: 'logo', u: 1, d: 'Logo', a: { src: 'logo.svg', alt: 'Logo' } },
+  { t: 'figure', d: 'Image avec légende', k: [{ t: 'img', a: { src: 'image.jpg', alt: 'Description de l’image' } }, { t: 'figcaption', x: 'Légende de l’image' }] },
+  { t: 'video', d: 'Vidéo', a: { src: 'video.mp4' } },
+  { t: 'audio', d: 'Audio', a: { src: 'audio.mp3' } },
+  { t: 'iframe', d: 'Contenu intégré', a: { src: 'https://example.com' } },
+  { h: 'Liens, formulaires, séparateur' },
+  { t: 'a', x: 'Un lien', d: 'Lien', a: { href: '#' } },
+  { t: 'button', x: 'Un bouton', d: 'Bouton' },
+  { t: 'label', x: 'Étiquette', d: 'Étiquette de champ' },
+  { t: 'input', d: 'Champ de saisie', a: { type: 'text', placeholder: 'Votre texte' } },
+  { t: 'textarea', d: 'Zone de texte', a: { placeholder: 'Votre message' } },
+  { t: 'hr', d: 'Ligne de séparation' }
+];
+CONTENT.forEach(function (g) { if (g.x) TX[g.t] = g; });
+['li', 'th', 'td', 'summary', 'figcaption'].forEach(function (t) { TX[t] = {}; });
+
+var PH = { img: 'IMAGE', video: 'VIDÉO', audio: 'AUDIO', iframe: 'IFRAME', input: '', textarea: '', hr: '' };
+var VOIDS = { img: 1, hr: 1, input: 1 };
+var REAL = { ul: 1, ol: 1, table: 1, tr: 1, figure: 1 };
+var STRUCT = { ul: 1, ol: 1, table: 1, tr: 1 };
+var ATTRS = {
+  img: [['src', 'source'], ['alt', 'texte alternatif']],
+  a: [['href', 'lien']],
+  input: [['type', 'type'], ['placeholder', 'indication']],
+  textarea: [['placeholder', 'indication']],
+  video: [['src', 'source']],
+  audio: [['src', 'source']],
+  iframe: [['src', 'adresse']]
+};
+var SEEN = {};
+function mark(k) { if (SEEN[k]) return false; SEEN[k] = 1; return true; }
+function isLeaf(t) { return TX[t] || PH.hasOwnProperty(t); }
+function selOf(n) { if (n.t === 'html' || n.t === 'body') return n.t; if (n.cls) return '.' + n.cls; return n.parent ? selOf(S.nodes[n.parent]) + ' ' + n.t : n.t; }
+function attrStr(n) {
+  var s = '';
+  (ATTRS[n.t] || []).forEach(function (a) {
+    var v = (n.attrs || {})[a[0]];
+    if (v) s += ' ' + a[0] + '="' + esc(v).replace(/"/g, '&quot;') + '"';
+  });
+  if (n.t === 'video' || n.t === 'audio') s += ' controls';
+  return s;
+}
+function phText(n) {
+  var t = n.t;
+  if (t === 'img') return n.key === 'logo' ? 'LOGO' : 'IMAGE';
+  if (t === 'input' || t === 'textarea') return (n.attrs || {}).placeholder || '';
+  return L(PH[t]);
+}
+function phStyle(e, n) {
+  var t = n.t, s = e.style;
+  if (t === 'hr') { s.height = '0'; s.borderTop = '2px solid #666'; return; }
+  s.display = 'flex'; s.alignItems = 'center'; s.justifyContent = 'center';
+  s.color = '#444'; s.fontSize = '12px'; s.overflow = 'hidden'; s.minHeight = '36px';
+  if (t === 'img') { s.aspectRatio = '16/9'; s.minHeight = '60px'; }
+  if (t === 'textarea') s.minHeight = '70px';
+  if (t === 'input' || t === 'textarea') {
+    s.background = '#fff'; s.border = '1px solid #999';
+    s.justifyContent = 'flex-start'; s.padding = '0 8px';
+  }
+}
+
+var PROPS = [
+  ["Disposition"],
+  ["display", "display", "s", ["", "block", "flex", "inline-flex", "grid", "inline-grid", "inline-block", "inline", "none"]],
+  ["flex-direction", "direction", "s", ["", "row", "column", "row-reverse", "column-reverse"]],
+  ["justify-content", "justify", "s", ["", "flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"]],
+  ["align-items", "align", "s", ["", "stretch", "flex-start", "center", "flex-end", "baseline"]],
+  ["flex-wrap", "wrap", "s", []], ["align-content", "align-content", "s", []], ["align-self", "align-self", "s", []],
+  ["flex-grow", "grow", "t"], ["flex-shrink", "shrink", "t"], ["flex-basis", "basis", "t"],
+  ["gap", "gap", "t"], ["grid-template-columns", "colonnes grille", "t"], ["grid-template-rows", "lignes grille", "t"], ["list-style", "style de liste", "t"],
+
+  ["Dimensions"],
+  ["width", "largeur", "t"], ["max-width", "largeur max.", "t"], ["min-width", "largeur min.", "t"],
+  ["height", "hauteur", "t"], ["min-height", "hauteur min.", "t"], ["max-height", "hauteur max.", "t"],
+  ["padding", "marge intérieure", "t"], ["margin", "marge extérieure", "t"],
+  ["overflow", "débordement", "s", ["", "visible", "hidden", "auto", "scroll", "clip"]],
+
+  ["Positionnement"],
+  ["position", "position", "s", ["", "static", "relative", "absolute", "fixed", "sticky"]],
+  ["z-index", "ordre z (z-index)", "t"],
+  ["top", "haut (top)", "t"],
+  ["right", "droite (right)", "t"],
+  ["bottom", "bas (bottom)", "t"],
+  ["left", "gauche (left)", "t"]
+];
+
+var DEF = {
+  html: { "min-height": "100%" },
+  body: {},
+  header: { display: "flex", "justify-content": "space-between", "align-items": "center", padding: "16px 24px" },
+  nav: { display: "flex", gap: "16px" },
+  main: { padding: "24px" },
+  section: { padding: "24px" },
+  article: { padding: "16px" },
+  aside: { padding: "16px", width: "280px" },
+  footer: { padding: "16px 24px" },
+  div: { padding: "16px" },
+  h1: {}, h2: {}, p: {},
+  a: {},
+  button: { padding: "8px 16px" }
+};
+Object.assign(DEF, {
+  h3: {}, h4: {}, h5: {}, h6: {},
+  blockquote: { padding: '8px 16px' },
+  ul: { padding: '0 0 0 24px' }, ol: { padding: '0 0 0 24px' },
+  table: { width: '100%' }, td: { padding: '8px' }, th: { padding: '8px' },
+  img: { width: '100%', height: 'auto' }, logo: { width: '120px', height: 'auto' }, hr: { margin: '24px 0' },
+  input: { padding: '8px' },
+  textarea: { width: '100%', height: '100px', padding: '8px' },
+  video: { width: '100%' }, audio: { width: '100%' }, iframe: { width: '100%', height: '300px' },
+  label: {}, small: {}, code: {}
+});
+['html', 'body', 'header', 'main', 'section', 'article', 'aside', 'footer', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'pre', 'blockquote', 'ul', 'ol', 'table', 'hr', 'input', 'textarea', 'video', 'audio', 'iframe', 'figure', 'details'].forEach(function (t) {
+  DEF[t] = DEF[t] || {};
+  DEF[t].width = '100%';
+});
+delete DEF.nav;
+var KEEP = {};
+PROPS.forEach(function (p) { if (p.length > 1) KEEP[p[0]] = 1; });
+for (var dk in DEF) for (var dp in DEF[dk]) if (!KEEP[dp]) delete DEF[dk][dp];
+
+var S = { nodes: {}, root: null, sel: null, n: 0, counts: {} };
+var ACTIVE_BP = 'base';
+var VIEWPORT_W = 0;
+var BPS = [
+  { id: 'base', max: Infinity, label: 'Base', mq: null },
+  { id: '1024', max: 1024, label: '≤ 1024px', mq: '@media (max-width: 1024px)' },
+  { id: '768', max: 768, label: '≤ 768px', mq: '@media (max-width: 768px)' },
+  { id: '480', max: 480, label: '≤ 480px', mq: '@media (max-width: 480px)' }
+];
+var COLLAPSED = { 'Positionnement': true };
+var $ = function (i) { return document.getElementById(i); };
+
+function curViewportWidth() {
+  if (VIEWPORT_W > 0) return VIEWPORT_W;
+  return 1440;
+}
+
+function activeStyleObj(n, create) {
+  if (ACTIVE_BP === 'base') return n.st;
+  n.bp = n.bp || {};
+  if (create && !n.bp[ACTIVE_BP]) n.bp[ACTIVE_BP] = {};
+  return n.bp[ACTIVE_BP] || {};
+}
+
+function hasBpOverrides(n, bpId) {
+  if (!n.bp || !n.bp[bpId]) return false;
+  var o = n.bp[bpId];
+  for (var k in o) if (o[k]) return true;
+  return false;
+}
+
+function resolvedStyle(n, widthPx) {
+  var res = Object.assign({}, n.st);
+  if (!n.bp) return res;
+  ['1024', '768', '480'].forEach(function (bpKey) {
+    var maxW = parseInt(bpKey, 10);
+    if (widthPx <= maxW && n.bp[bpKey]) {
+      for (var k in n.bp[bpKey]) {
+        if (n.bp[bpKey][k] !== undefined && n.bp[bpKey][k] !== '') {
+          res[k] = n.bp[bpKey][k];
+        }
+      }
+    }
+  });
+  return res;
+}
+
+function find(t) {
+  for (var k in S.nodes) if (S.nodes[k].t === t) return S.nodes[k];
+  return null;
+}
+
+function findKey(k) {
+  for (var i in S.nodes) if (S.nodes[i].key === k) return S.nodes[i];
+  return null;
+}
+
+function reason(g) {
+  if (g.u && findKey(g.key || g.t)) return L("déjà présent");
+  if (g.t !== "html" && !S.root) return L("ajoutez html d’abord");
+  if (g.t !== "html" && g.t !== "body" && !find("body")) return L("ajoutez body d’abord");
+  if (g.t === "li" && !parentFor("li")) return L("sélectionnez une liste");
+  return "";
+}
+
+function parentFor(t) {
+  if (t === "html") return null;
+  if (t === "body") return S.root;
+  var p = S.sel && S.nodes[S.sel];
+  if (t === "li") {
+    if (p && p.t === "li") p = S.nodes[p.parent];
+    return p && (p.t === "ul" || p.t === "ol") ? p.id : null;
+  }
+  while (p && (isLeaf(p.t) || STRUCT[p.t])) p = S.nodes[p.parent];
+  if (!p || p.t === "html") p = find("body");
+  return p ? p.id : null;
+}
+
+var HIST = [], FUT = [], LK = '', LT = 0;
+function cur() { return JSON.stringify({ nodes: S.nodes, root: S.root, sel: S.sel, n: S.n, counts: S.counts }); }
+function updBtns() { $('bUndo').disabled = !HIST.length; $('bRedo').disabled = !FUT.length; }
+function snap() { HIST.push(cur()); if (HIST.length > 200) HIST.shift(); FUT = []; LK = ''; updBtns(); }
+function snapC(k) { var t = Date.now(); if (k !== LK || t - LT > 1000) { snap(); LK = k; } LT = t; }
+function restore(js) {
+  var o = JSON.parse(js);
+  S.nodes = o.nodes; S.root = o.root; S.sel = o.sel; S.n = o.n; S.counts = o.counts;
+  LK = ''; refresh(true); updBtns();
+}
+function undo() { if (!HIST.length) return; FUT.push(cur()); restore(HIST.pop()); }
+function redo() { if (!FUT.length) return; HIST.push(cur()); restore(FUT.pop()); }
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    $('menu').hidden = true;
+    $('ov').hidden = true;
+    $('ovp').hidden = true;
+    $('ovh').hidden = true;
+    return;
+  }
+  if (!(e.ctrlKey || e.metaKey)) return;
+  var k = e.key.toLowerCase();
+  if (k === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
+  else if (k === 'y') { e.preventDefault(); redo(); }
+});
+
+function insert(g) {
+  if (reason(g)) return;
+  snap();
+  function mk(sp, par, sub) {
+    var id = "n" + (++S.n), key = sp.key || sp.t, cls = "";
+    if (!sub) {
+      var base = sp.cls || sp.t;
+      if (sp.u) cls = base;
+      else { S.counts[base] = (S.counts[base] || 0) + 1; cls = base + "-" + S.counts[base]; }
+    }
+    S.nodes[id] = {
+      id: id, t: sp.t, key: key, parent: par, kids: [],
+      st: Object.assign({}, DEF[key] || DEF[sp.t] || {}, sp.s || {}),
+      bp: {},
+      cls: cls, text: L(sp.x || ""), attrs: LA(sp.a), sub: !!sub
+    };
+    if (par) S.nodes[par].kids.push(id);
+    else S.root = id;
+    (sp.k || []).forEach(function (c) { mk(c, id, true); });
+    return id;
+  }
+  S.sel = mk(g, parentFor(g.t), false);
+  refresh(true);
+}
+
+function del(id) {
+  var n = S.nodes[id];
+  if (!n) return;
+  snap();
+  (function rm(x) { x.kids.forEach(function (k) { rm(S.nodes[k]); }); delete S.nodes[x.id]; })(n);
+  if (n.parent) {
+    var p = S.nodes[n.parent];
+    p.kids = p.kids.filter(function (k) { return k !== id; });
+  } else S.root = null;
+  S.sel = n.parent || null;
+  refresh(true);
+}
+
+function refresh(insp) {
+  renderTree();
+  renderPreview();
+  if (insp) renderInsp();
+}
+
+function label(n) { return (n.t === "html" || n.t === "body") ? n.t : (n.cls ? n.t + "." + n.cls : n.t); }
+
+function renderTree() {
+  var el = $("tree");
+  el.innerHTML = "";
+  if (!S.root) {
+    el.innerHTML = '<div class="empty">' + L('Aucune boîte. Insérez la boîte html pour commencer.') + '</div>';
+    return;
+  }
+  (function walk(id, d) {
+    var n = S.nodes[id], r = document.createElement("div");
+    r.className = "row" + (S.sel === id ? " sel" : "");
+    r.setAttribute("role", "treeitem");
+    r.setAttribute("aria-selected", S.sel === id ? "true" : "false");
+    r.style.paddingLeft = (8 + d * 14) + "px";
+    var c = document.createElement("code");
+    c.textContent = label(n);
+    r.appendChild(c);
+    var x = document.createElement("button");
+    x.className = "x";
+    x.textContent = "×";
+    x.title = L("Supprimer cette boîte et son contenu");
+    x.setAttribute("aria-label", L("Supprimer"));
+    x.onclick = function (e) { e.stopPropagation(); del(id); };
+    r.appendChild(x);
+    r.onclick = function () { S.sel = id; refresh(true); };
+    el.appendChild(r);
+    n.kids.forEach(function (k) { walk(k, d + 1); });
+  })(S.root, 0);
+}
+
+function renderPreview() {
+  var el = $("stage");
+  el.innerHTML = "";
+  if (!S.root) {
+    el.innerHTML = '<div class="empty" style="color:#667">' + L('L’aperçu apparaîtra ici.') + '</div>';
+    return;
+  }
+  el.appendChild(build(S.nodes[S.root], 0));
+}
+
+function build(n, d) {
+  var ph = PH.hasOwnProperty(n.t), e = document.createElement(!ph && (TX[n.t] || REAL[n.t]) ? n.t : "div");
+  var st = resolvedStyle(n, curViewportWidth());
+  e.style.background = "hsl(36 8% " + Math.max(54, 96 - d * 7) + "%)";
+  if (n.kids.length) e.style.padding = "14px";
+  if (ph) phStyle(e, n);
+  e.className = "pv" + (S.sel === n.id ? " sel" : "") + ((!n.kids.length && !TX[n.t] && !ph) ? " em" : "");
+  for (var k in st) if (st[k]) e.style.setProperty(k, st[k]);
+  var tg = document.createElement("span");
+  tg.className = "tg";
+  tg.textContent = n.t;
+  tg.style.setProperty("--d", d);
+  e.appendChild(tg);
+  if (TX[n.t]) e.appendChild(document.createTextNode(n.text));
+  else if (ph) e.appendChild(document.createTextNode(phText(n)));
+  n.kids.forEach(function (k) { e.appendChild(build(S.nodes[k], d + 1)); });
+  e.onclick = function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    S.sel = n.id;
+    refresh(true);
+  };
+  e.ondblclick = function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    S.sel = n.id;
+    refresh(true);
+    openMenu(ev.clientX, ev.clientY);
+  };
+  return e;
+}
+
+function field(lbl, node, full) {
+  var f = document.createElement("div");
+  f.className = "f" + (full ? " full" : "");
+  var l = document.createElement("label");
+  l.textContent = lbl;
+  l.title = lbl;
+  f.appendChild(l);
+  f.appendChild(node);
+  return f;
+}
+
+var FV = {
+  'flex-direction': ['row', 'row-reverse', 'column', 'column-reverse'],
+  'flex-wrap': ['nowrap', 'wrap', 'wrap-reverse'],
+  'justify-content': ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'],
+  'align-items': ['flex-start', 'center', 'flex-end', 'stretch', 'baseline'],
+  'align-content': ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'stretch'],
+  'align-self': ['flex-start', 'center', 'flex-end', 'stretch', 'baseline']
+};
+var FLEXK = { 'flex-direction': 1, 'flex-wrap': 1, 'justify-content': 1, 'align-items': 1, 'align-content': 1, 'align-self': 1, 'flex-grow': 1, 'flex-shrink': 1, 'flex-basis': 1 };
+function isFlex(st) { return /flex/.test(st.display || ''); }
+
+function fIcon(prop, val, dir) {
+  var fr = '<rect x="2.5" y="2.5" width="19" height="19" rx="2" fill="none" stroke="currentColor" opacity=".4"/>';
+  if (prop === 'flex-direction') {
+    var d = { 'row': 'M4 12H19M14 7l5 5-5 5', 'row-reverse': 'M20 12H5M10 7l-5 5 5 5', 'column': 'M12 4V19M7 14l5 5 5-5', 'column-reverse': 'M12 20V5M7 10l5-5 5 5' }[val];
+    return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  var col = dir.indexOf('column') === 0, rev = dir.indexOf('reverse') > 0, R = [];
+  if (prop === 'justify-content') {
+    var P = { 'flex-start': [0, 4, 8], 'center': [2.5, 6.5, 10.5], 'flex-end': [5, 9, 13], 'space-between': [0, 6.5, 13], 'space-around': [1.2, 6.5, 11.8], 'space-evenly': [1.75, 6.5, 11.25] }[val];
+    R = P.map(function (p) { return [p, 4, 3, 8]; });
+  } else if (prop === 'align-items' || prop === 'align-self') {
+    var one = prop === 'align-self', sz = one ? [8] : [10, 6, 8], mp = one ? [6] : [2, 7, 12], bl = [5, 3, 4];
+    R = sz.map(function (s, j) {
+      var c = val === 'flex-start' ? 0 : val === 'center' ? (16 - s) / 2 : val === 'flex-end' ? 16 - s : val === 'baseline' ? 8 - bl[j] : 0;
+      if (val === 'stretch') s = 16;
+      return [mp[j], c, 3, s];
+    });
+  } else if (prop === 'align-content') {
+    var h = val === 'stretch' ? 7.5 : 3, C = { 'flex-start': [0, 4], 'center': [4.5, 8.5], 'flex-end': [9, 13], 'space-between': [0, 13], 'space-around': [2.5, 10.5], 'space-evenly': [3.3, 9.7], 'stretch': [0, 8.5] }[val];
+    R = C.map(function (c) { return [0, c, 16, h]; });
+  } else if (prop === 'flex-wrap') {
+    R = { 'nowrap': [[0, 6, 4, 4], [6, 6, 4, 4], [12, 6, 4, 4]], 'wrap': [[0, 2, 4, 4], [6, 2, 4, 4], [12, 2, 4, 4], [0, 10, 4, 4], [6, 10, 4, 4]], 'wrap-reverse': [[0, 10, 4, 4], [6, 10, 4, 4], [12, 10, 4, 4], [0, 2, 4, 4], [6, 2, 4, 4]] }[val];
+  }
+  var s = '';
+  R.forEach(function (r) {
+    var m = rev ? 16 - r[0] - r[2] : r[0], c = r[1], x = col ? c : m, y = col ? m : c, w = col ? r[3] : r[2], h = col ? r[2] : r[3];
+    s += '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + w + '" height="' + h + '" rx="1" fill="currentColor"/>';
+  });
+  return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + fr + s + '</svg>';
+}
+
+function iconGroup(n, prop, lbl, dir) {
+  var targetSt = activeStyleObj(n, true);
+  var effSt = resolvedStyle(n, ACTIVE_BP === 'base' ? 1440 : parseInt(ACTIVE_BP, 10));
+  var curVal = targetSt[prop] || '';
+  var dispVal = targetSt[prop] ? targetSt[prop] : (effSt[prop] ? effSt[prop] + ' (hérité)' : '—');
+
+  var f = document.createElement('div');
+  f.className = 'f';
+  var l = document.createElement('label');
+  l.textContent = L(lbl) + ' : ' + dispVal;
+  f.appendChild(l);
+  var g = document.createElement('div');
+  g.className = 'ig';
+  FV[prop].forEach(function (v) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ib' + (curVal === v ? ' on' : '');
+    b.title = prop + ': ' + v;
+    b.setAttribute('aria-label', prop + ' ' + v);
+    b.innerHTML = fIcon(prop, v, dir);
+    b.onclick = function () {
+      snap();
+      var stObj = activeStyleObj(n, true);
+      stObj[prop] = (stObj[prop] === v ? '' : v);
+      renderPreview();
+      var c = $('insp').parentNode, s = c.scrollTop;
+      renderInsp();
+      c.scrollTop = s;
+    };
+    g.appendChild(b);
+  });
+  f.appendChild(g);
+  return f;
+}
+
+function flexEditor(n) {
+  var w = document.createElement('div');
+  w.className = 'fx';
+  var h = document.createElement('div');
+  h.className = 'fxh';
+  h.textContent = 'Flexbox' + (ACTIVE_BP !== 'base' ? ' (' + ACTIVE_BP + 'px)' : '');
+  w.appendChild(h);
+  var effSt = resolvedStyle(n, ACTIVE_BP === 'base' ? 1440 : parseInt(ACTIVE_BP, 10));
+  var dir = effSt['flex-direction'] || 'row';
+  [['flex-direction', 'direction'], ['flex-wrap', 'retour à la ligne'], ['justify-content', 'justify-content'], ['align-items', 'align-items'], ['align-content', 'align-content']].forEach(function (p) {
+    w.appendChild(iconGroup(n, p[0], p[1], dir));
+  });
+  return w;
+}
+
+function itemEditor(n) {
+  var w = document.createElement('div');
+  w.className = 'fx';
+  var h = document.createElement('div');
+  h.className = 'fxh';
+  h.textContent = L('Élément flex (enfant d’un conteneur flex)');
+  w.appendChild(h);
+  var parEff = resolvedStyle(S.nodes[n.parent], ACTIVE_BP === 'base' ? 1440 : parseInt(ACTIVE_BP, 10));
+  w.appendChild(iconGroup(n, 'align-self', 'align-self', parEff['flex-direction'] || 'row'));
+  var g = document.createElement('div');
+  g.className = 'g2';
+  var targetSt = activeStyleObj(n, true);
+  [['flex-grow', 'grow'], ['flex-shrink', 'shrink'], ['flex-basis', 'basis']].forEach(function (p) {
+    var i = document.createElement('input');
+    i.type = 'text';
+    i.value = targetSt[p[0]] || '';
+    i.oninput = function () {
+      snapC('s' + n.id + ACTIVE_BP + p[0]);
+      activeStyleObj(n, true)[p[0]] = i.value.trim();
+      renderPreview();
+    };
+    g.appendChild(field(p[1], i));
+  });
+  w.appendChild(g);
+  return w;
+}
+
+var FRS = ['1/12', '1/8', '1/6', '1/5', '1/4', '1/3', '3/8', '2/5', '5/12', '1/2', '7/12', '3/5', '5/8', '2/3', '3/4', '4/5', '5/6', '7/8', '11/12', '1'];
+function fracPct(f) { if (f === '1') return '100%'; var p = f.split('/'); return +(p[0] / p[1] * 100).toFixed(4) + '%'; }
+function widthField(n) {
+  var targetSt = activeStyleObj(n, true);
+  var sel = document.createElement('select'), cur = targetSt.width || '', found = !cur;
+  var o0 = document.createElement('option');
+  o0.value = ''; o0.textContent = '—';
+  sel.appendChild(o0);
+  FRS.forEach(function (f) {
+    var v = fracPct(f), o = document.createElement('option');
+    o.value = v; o.textContent = f + ' (' + v + ')';
+    sel.appendChild(o);
+    if (v === cur) found = true;
+  });
+  if (!found) {
+    var oc = document.createElement('option');
+    oc.value = cur; oc.textContent = cur;
+    sel.appendChild(oc);
+  }
+  sel.value = cur;
+  sel.onchange = function () {
+    snap();
+    activeStyleObj(n, true).width = sel.value;
+    renderPreview();
+    renderInsp();
+  };
+  return field(L('largeur (fraction du parent)'), sel);
+}
+
+function chevronSvg() {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+}
+
+function setActiveBp(bpId, syncViewport) {
+  ACTIVE_BP = bpId;
+  if (syncViewport) {
+    if (bpId === 'base') setVW(0, false, true);
+    else setVW(parseInt(bpId, 10), false, true);
+  }
+  renderPreview();
+  renderInsp();
+}
+
+function renderInsp() {
+  var el = $("insp");
+  el.innerHTML = "";
+  var n = S.sel && S.nodes[S.sel];
+  if (!n) {
+    el.innerHTML = '<div class="empty" style="padding:12px">' + L('Sélectionnez une boîte pour modifier sa structure.') + '</div>';
+    return;
+  }
+
+  var hd = document.createElement("div");
+  hd.className = "insp-hd";
+  var h = document.createElement("h3");
+  h.textContent = "<" + n.t + ">";
+  hd.appendChild(h);
+
+  var delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "btn danger";
+  delBtn.style.minHeight = "26px";
+  delBtn.style.padding = "3px 8px";
+  delBtn.style.fontSize = "12px";
+  delBtn.textContent = L("Supprimer");
+  delBtn.onclick = function () { del(n.id); };
+  hd.appendChild(delBtn);
+  el.appendChild(hd);
+
+  /* Responsive Breakpoint Switcher */
+  var bpBox = document.createElement("div");
+  bpBox.className = "bp-bar";
+  var bpTop = document.createElement("div");
+  bpTop.className = "bp-top";
+  bpTop.textContent = L("Point de rupture (Responsive)");
+  bpBox.appendChild(bpTop);
+
+  var bpSeg = document.createElement("div");
+  bpSeg.className = "seg";
+  BPS.forEach(function (bp) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn" + (ACTIVE_BP === bp.id ? " on" : "") + (bp.id !== 'base' && hasBpOverrides(n, bp.id) ? " has-ov" : "");
+    b.textContent = bp.label;
+    b.onclick = function () { setActiveBp(bp.id, true); };
+    bpSeg.appendChild(b);
+  });
+  bpBox.appendChild(bpSeg);
+
+  var bpHint = document.createElement("div");
+  bpHint.className = "bp-hint";
+  var hintSpan = document.createElement("span");
+  hintSpan.textContent = ACTIVE_BP === 'base' ? L("Base (toutes largeurs)") : L("Hérite de Base sauf surcharge");
+  bpHint.appendChild(hintSpan);
+
+  if (ACTIVE_BP !== 'base' && hasBpOverrides(n, ACTIVE_BP)) {
+    var rst = document.createElement("button");
+    rst.type = "button";
+    rst.className = "bp-reset";
+    rst.textContent = L("Réinitialiser ce format");
+    rst.onclick = function () {
+      snap();
+      if (n.bp) delete n.bp[ACTIVE_BP];
+      renderPreview();
+      renderInsp();
+    };
+    bpHint.appendChild(rst);
+  }
+  bpBox.appendChild(bpHint);
+  el.appendChild(bpBox);
+
+  if (n.t !== "html" && n.t !== "body") {
+    var ci = document.createElement("input");
+    ci.type = "text";
+    ci.value = n.cls;
+    ci.oninput = function () {
+      snapC('c' + n.id);
+      n.cls = ci.value.toLowerCase().replace(/[^a-z0-9_-]/g, "") || (n.sub ? "" : n.t);
+      renderTree();
+    };
+    el.appendChild(field(L("Nom de classe"), ci));
+  }
+
+  if (TX[n.t]) {
+    var ta = document.createElement("textarea");
+    ta.rows = 2;
+    ta.value = n.text;
+    ta.oninput = function () { snapC('t' + n.id); n.text = ta.value; renderPreview(); };
+    el.appendChild(field(L("Texte"), ta));
+  }
+
+  (ATTRS[n.t] || []).forEach(function (a) {
+    var ai = document.createElement('input');
+    ai.type = 'text';
+    ai.value = (n.attrs || {})[a[0]] || '';
+    ai.oninput = function () {
+      snapC('a' + n.id + a[0]);
+      n.attrs = n.attrs || {};
+      n.attrs[a[0]] = ai.value;
+      renderPreview();
+    };
+    el.appendChild(field(L(a[1]) + ' (' + a[0] + ')', ai));
+  });
+
+  var targetSt = activeStyleObj(n, true);
+  var effSt = resolvedStyle(n, ACTIVE_BP === 'base' ? 1440 : parseInt(ACTIVE_BP, 10));
+
+  var grid = null;
+  PROPS.forEach(function (p) {
+    if (p.length === 1) {
+      var secKey = p[0];
+      var s = document.createElement("div");
+      s.className = "sec" + (COLLAPSED[secKey] ? " closed" : "");
+      s.innerHTML = '<span>' + L(secKey) + '</span>' + chevronSvg();
+      var g = document.createElement("div");
+      g.className = "g2" + (COLLAPSED[secKey] ? " closed" : "");
+      s.onclick = function () {
+        COLLAPSED[secKey] = !COLLAPSED[secKey];
+        s.classList.toggle("closed");
+        g.classList.toggle("closed");
+      };
+      el.appendChild(s);
+      el.appendChild(g);
+      grid = g;
+      return;
+    }
+    var k = p[0], type = p[2], full = !!p[3] && typeof p[3] === 'boolean';
+    if (FLEXK[k]) return;
+    if (k === "width") { grid.appendChild(widthField(n)); return; }
+    if (type === "s") {
+      var ctl = document.createElement("select");
+      p[3].forEach(function (o) {
+        var op = document.createElement("option");
+        op.value = o;
+        op.textContent = o || "—";
+        ctl.appendChild(op);
+      });
+      ctl.value = targetSt[k] || "";
+      ctl.onchange = function () {
+        snap();
+        activeStyleObj(n, true)[k] = ctl.value;
+        renderPreview();
+        if (k === "display") {
+          var cc = $("insp").parentNode, ss = cc.scrollTop;
+          renderInsp();
+          cc.scrollTop = ss;
+        }
+      };
+      grid.appendChild(field(L(p[1]), ctl, full));
+      if (k === "display") {
+        var parEffSt = n.parent ? resolvedStyle(S.nodes[n.parent], ACTIVE_BP === 'base' ? 1440 : parseInt(ACTIVE_BP, 10)) : null;
+        if (isFlex(effSt)) grid.appendChild(flexEditor(n));
+        if (parEffSt && isFlex(parEffSt)) grid.appendChild(itemEditor(n));
+      }
+    } else {
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.value = targetSt[k] || "";
+      inp.oninput = function () {
+        snapC('s' + n.id + ACTIVE_BP + k);
+        activeStyleObj(n, true)[k] = inp.value.trim();
+        renderPreview();
+      };
+      grid.appendChild(field(L(p[1]), inp, full));
+    }
+  });
+}
+
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function genHTML() {
+  if (!S.root) return "";
+  function gen(n, d) {
+    var i = new Array(d + 1).join("  "), cls = (n.t === "html" || n.t === "body" || !n.cls) ? "" : ' class="' + n.cls + '"';
+    if (n.t === "html") {
+      return '<!DOCTYPE html>\n<html lang="' + LC() + '">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>' + esc($('pgTitle').value || L('Ma page')) + '</title>\n    <link rel="stylesheet" href="' + esc(cssName()) + '">\n  </head>\n' +
+        n.kids.map(function (k) { return gen(S.nodes[k], 1); }).join("\n") + "\n</html>";
+    }
+    var a = attrStr(n);
+    if (TX[n.t] && !n.kids.length) return i + "<" + n.t + cls + a + ">" + esc(n.text) + "</" + n.t + ">";
+    if (VOIDS[n.t]) return i + "<" + n.t + cls + a + ">";
+    if (PH.hasOwnProperty(n.t)) return i + "<" + n.t + cls + a + "></" + n.t + ">";
+    if (!n.kids.length) return i + "<" + n.t + cls + "></" + n.t + ">";
+    return i + "<" + n.t + cls + ">\n" + n.kids.map(function (k) { return gen(S.nodes[k], d + 1); }).join("\n") + "\n" + i + "</" + n.t + ">";
+  }
+  return gen(S.nodes[S.root], 0);
+}
+
+function genCSS() {
+  var out = "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n}\n\nh1, h2, h3, h4, h5, h6, p, blockquote, figure, ul, ol {\n  margin: 0;\n}\n";
+  if (!S.root) return out;
+  SEEN = {};
+  (function walk(id) {
+    var n = S.nodes[id], d = [];
+    PROPS.forEach(function (p) { if (p.length > 1 && n.st[p[0]]) d.push("  " + p[0] + ": " + n.st[p[0]] + ";"); });
+    if (d.length && mark(selOf(n) + d.join("|"))) out += "\n" + selOf(n) + " {\n" + d.join("\n") + "\n}\n";
+    n.kids.forEach(function (k) { walk(k); });
+  })(S.root);
+
+  ['1024', '768', '480'].forEach(function (bpKey) {
+    var bpRules = "";
+    var seenBp = {};
+    (function walkBp(id) {
+      var n = S.nodes[id], d = [];
+      var bpSt = n.bp && n.bp[bpKey];
+      if (bpSt) {
+        PROPS.forEach(function (p) { if (p.length > 1 && bpSt[p[0]]) d.push("    " + p[0] + ": " + bpSt[p[0]] + ";"); });
+      }
+      var sig = selOf(n) + d.join("|");
+      if (d.length && !seenBp[sig]) {
+        seenBp[sig] = 1;
+        bpRules += "\n  " + selOf(n) + " {\n" + d.join("\n") + "\n  }\n";
+      }
+      n.kids.forEach(function (k) { walkBp(k); });
+    })(S.root);
+    if (bpRules) {
+      out += "\n@media (max-width: " + bpKey + "px) {" + bpRules + "}\n";
+    }
+  });
+
+  return out;
+}
+
+function cssName() { return ($('cssName').value || 'style.css').trim(); }
+function openModal(title, code, hint) {
+  $("mt").textContent = title;
+  $("ma").value = code;
+  $("mh").textContent = hint;
+  $("mc").textContent = L("Copier");
+  $("ov").hidden = false;
+}
+
+$("bHtml").onclick = function () {
+  openModal("HTML", genHTML() || L("<!-- Insérez d’abord la boîte html -->"), L("Enregistrez ce code dans index.html, à côté de {css} (déjà lié dans le head).").replace("{css}", cssName()));
+};
+$("bCss").onclick = function () {
+  openModal("CSS", genCSS(), L("Enregistrez ce code dans {css}, à côté de index.html.").replace("{css}", cssName()));
+};
+$("mx").onclick = function () { $("ov").hidden = true; };
+$("ov").onclick = function (e) { if (e.target === $("ov")) $("ov").hidden = true; };
+$("mc").onclick = function () {
+  var ta = $("ma"), b = $("mc");
+  function ok() { b.textContent = L("Copier"); showToast(L("Copié dans le presse-papiers")); }
+  function fb() { ta.focus(); ta.select(); try { document.execCommand("copy"); ok(); } catch (e) { b.textContent = L("Sélectionné : Ctrl+C"); } }
+  try { navigator.clipboard.writeText(ta.value).then(ok, fb); } catch (e) { fb(); }
+};
+
+var MODE = "box";
+function openMenu(x, y, mode) {
+  if (mode) MODE = mode;
+  var m = $("menu"), p = parentFor("div");
+  m.innerHTML = "";
+  var hd = document.createElement("div");
+  hd.className = "hd";
+  var hdTxt = document.createElement("span");
+  hdTxt.textContent = S.root ? L("Insérer dans : ") + (p && S.nodes[p] ? label(S.nodes[p]) : "—") : L("Commencez par html");
+  hd.appendChild(hdTxt);
+
+  var xBtn = document.createElement("button");
+  xBtn.type = "button";
+  xBtn.className = "mclose";
+  xBtn.textContent = "×";
+  xBtn.title = L("Fermer");
+  xBtn.setAttribute("aria-label", L("Fermer"));
+  xBtn.onclick = function (ev) { ev.stopPropagation(); m.hidden = true; };
+  hd.appendChild(xBtn);
+  m.appendChild(hd);
+
+  var tb = document.createElement('div');
+  tb.className = 'tabs';
+  [['box', L('Boîtes')], ['content', L('Contenu')]].forEach(function (o) {
+    var tbn = document.createElement('button');
+    tbn.textContent = o[1];
+    if (MODE === o[0]) tbn.className = 'on';
+    tbn.onclick = function (ev) { ev.stopPropagation(); openMenu(x, y, o[0]); };
+    tb.appendChild(tbn);
+  });
+  m.appendChild(tb);
+
+  (MODE === "box" ? TAGS.filter(function (g) { return !g.x; }) : CONTENT).forEach(function (g) {
+    if (g.h) {
+      var gh = document.createElement('div');
+      gh.className = 'gh';
+      gh.textContent = L(g.h);
+      m.appendChild(gh);
+      return;
+    }
+    var r = reason(g), b = document.createElement("button");
+    b.className = "item";
+    b.disabled = !!r;
+    b.innerHTML = "<span><code>&lt;" + g.t + "&gt;</code> <small>" + L(g.d) + "</small></span><small>" + r + "</small>";
+    b.onclick = function () { m.hidden = true; insert(g); };
+    m.appendChild(b);
+  });
+
+  m.hidden = false;
+  if (x != null) {
+    m.style.position = "fixed";
+    m.style.right = "auto";
+    m.style.width = "268px";
+    m.style.left = Math.max(8, Math.min(x, window.innerWidth - 278)) + "px";
+    m.style.top = Math.max(8, Math.min(y, window.innerHeight - m.offsetHeight - 8)) + "px";
+  } else {
+    m.style.position = m.style.left = m.style.right = m.style.top = m.style.width = "";
+  }
+}
+
+$("bIns").onclick = function (e) { e.stopPropagation(); if ($("menu").hidden || MODE !== "box") openMenu(null, null, "box"); else $("menu").hidden = true; };
+$("bCon").onclick = function (e) { e.stopPropagation(); if ($("menu").hidden || MODE !== "content") openMenu(null, null, "content"); else $("menu").hidden = true; };
+document.addEventListener("click", function (e) { if (!$("menu").contains(e.target)) $("menu").hidden = true; });
+$("stage").ondblclick = function (e) { if (!S.root) { e.stopPropagation(); openMenu(e.clientX, e.clientY); } };
+
+function setVW(w, fromInput, fromBp) {
+  VIEWPORT_W = w || 0;
+  $('stage').style.width = w ? w + 'px' : '';
+  if (!fromInput) $('vw').value = w || '';
+  [].forEach.call(document.querySelectorAll('.vb'), function (b) { b.classList.toggle('on', (+b.dataset.w || 0) === (w || 0)); });
+  if (!fromBp) {
+    if (!w || w > 1024) ACTIVE_BP = 'base';
+    else if (w > 768) ACTIVE_BP = '1024';
+    else if (w > 480) ACTIVE_BP = '768';
+    else ACTIVE_BP = '480';
+  }
+  renderPreview();
+  renderInsp();
+}
+[].forEach.call(document.querySelectorAll('.vb'), function (b) { b.onclick = function () { setVW(+b.dataset.w || 0); }; });
+$('vw').oninput = function () { var w = parseInt(this.value, 10); setVW(w >= 200 ? w : 0, true); };
+setVW(0);
+
+var FOCUS = false;
+function updSide() {
+  var b = $('bSide');
+  var icon = FOCUS
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>';
+  b.innerHTML = icon + '<span>' + L(FOCUS ? 'Afficher les panneaux' : 'Masquer les panneaux') + '</span>';
+  b.classList.toggle('on', FOCUS);
+}
+$('bSide').onclick = function () {
+  FOCUS = !FOCUS;
+  document.querySelector('main.app').classList.toggle('focus', FOCUS);
+  updSide();
+};
+updSide();
+
+$("bUndo").onclick = undo;
+$("bRedo").onclick = redo;
+
+function buildSeg(id, opts, get, set) {
+  var c = $(id);
+  c.innerHTML = '';
+  opts.forEach(function (o) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn' + (get() === o[0] ? ' on' : '');
+    b.textContent = o[1];
+    b.onclick = function () { set(o[0]); buildPrefs(); };
+    c.appendChild(b);
+  });
+}
+
+function buildPrefs() {
+  buildSeg('segTheme', [['auto', L('Automatique')], ['light', L('Clair')], ['dark', L('Sombre')]], function () { return THEME; }, function (v) { setTheme(v); });
+  buildSeg('segLang', [['fr', 'Français'], ['en', 'English'], ['pt', 'Português (Brasil)']], function () { return LANG; }, setLang);
+}
+
+$('bPref').onclick = function (e) { e.stopPropagation(); buildPrefs(); $('ovp').hidden = false; };
+$('px').onclick = function () { $('ovp').hidden = true; };
+$('ovp').onclick = function (e) { if (e.target === $('ovp')) $('ovp').hidden = true; };
+
+function buildHelp() {
+  var hb = $('hbody');
+  hb.innerHTML = '';
+
+  var logoWrap = document.createElement('div');
+  logoWrap.className = 'h-logo-wrap';
+  logoWrap.innerHTML = '<svg class="h-logo" viewBox="76 312 426 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FLxR Studio">' +
+    '<defs><linearGradient id="flxrFullGrad" x1="160.84" y1="476.65" x2="160.84" y2="315.35" gradientUnits="userSpaceOnUse">' +
+    '<stop offset="0" stop-color="#f7ad00"/><stop offset="1" stop-color="#ef7a19"/>' +
+    '</linearGradient></defs>' +
+    '<g class="wordmark">' +
+    '<path d="M286.36,454.9q-6.99,0-12.1-3.4t-7.92-10.65l9.83-3.96q1.96,4.36,4.55,6.33,2.58,1.96,6.11,1.96,3.45,0,5.64-1.69,2.18-1.69,2.18-4.53,0-2.76-2.95-4.51-2.94-1.75-8.87-3.75-7.32-2.43-10.97-6.09-3.66-3.66-3.66-9.08,0-6.69,5.17-10.99,5.16-4.29,13.17-4.29,6.36,0,10.86,2.78,4.49,2.79,7.18,8.53l-9.49,3.93q-1.6-2.98-3.75-4.34-2.15-1.37-5.28-1.37-2.72,0-4.71,1.44-1.98,1.44-1.98,3.73,0,2.11,1.87,3.51,1.88,1.4,9.01,3.58,8.18,2.44,11.95,6.61,3.77,4.16,3.77,9.95,0,7.31-5.72,11.8Q294.54,454.9,286.36,454.9Z"/>' +
+    '<path d="M309.39,424.81v-8.59h25.83v8.59H309.39ZM327.9,454.9q-6.11,0-9.53-3.2t-3.42-9.61v-36.05h11.35v34.52q0,2.69,1.13,4.02,1.13,1.33,3.35,1.33.94,0,2.02-.24,1.07-.23,2.49-.78v8.77q-2.15.66-3.82.95Q329.8,454.9,327.9,454.9Z"/>' +
+    '<path d="M355.99,454.9q-6.55,0-10.24-3.71t-3.69-10.52v-24.45h11.39v22.67q0,3.64,1.71,5.58,1.71,1.95,4.8,1.95,3.24,0,5.44-2.49,2.2-2.49,2.2-6.1v-21.61h11.39v37.4h-10.74v-10.11l5.21,5.2h-5.46q-1.53,2.73-4.68,4.46Q360.18,454.9,355.99,454.9Z"/>' +
+    '<path d="M402.78,454.9q-7.53,0-12.44-5.42t-4.91-14.48q0-8.88,5.03-14.45,5.04-5.57,12.87-5.57,3.6,0,6.64,1.5,3.03,1.49,4.53,3.89h.25v-18.85h11.24v52.1h-10.91v-6.04l1.09,1.46h-1.35q-1.6,2.66-4.83,4.26Q406.75,454.9,402.78,454.9ZM405.73,445.44q3.96,0,6.6-2.97,2.64-2.96,2.64-7.55,0-4.62-2.66-7.53-2.65-2.91-6.58-2.91-3.9,0-6.57,2.91-2.67,2.91-2.67,7.53,0,4.59,2.65,7.55Q401.8,445.44,405.73,445.44Z"/>' +
+    '<path d="M440.76,410.36q-2.69,0-4.54-1.83t-1.86-4.53,1.86-4.51,4.54-1.79,4.59,1.79,1.82,4.51-1.82,4.53T440.76,410.36ZM435.05,453.62v-37.4h11.39v37.4H435.05Z"/>' +
+    '<path d="M473.73,454.9q-8.99,0-14.77-5.64t-5.79-14.34,5.8-14.37,14.76-5.6,14.75,5.62,5.8,14.35-5.76,14.34T473.73,454.9ZM473.73,445.37q4.04,0,6.75-2.95,2.71-2.95,2.71-7.5,0-4.62-2.73-7.53-2.73-2.91-6.73-2.91-4.04,0-6.77,2.91-2.73,2.91-2.73,7.53,0,4.55,2.71,7.5Q469.65,445.37,473.73,445.37Z"/>' +
+    '</g>' +
+    '<g class="wordmark">' +
+    '<path d="M268.05,388.89v-52.1h35.66v15.5h-18.67v36.6H268.05ZM277.95,371.69v-14.12h24.23v14.12H277.95Z"/>' +
+    '<path d="M311.09,388.89v-52.1h16.74v36.61h21.39v15.49H311.09Z"/>' +
+    '<path d="M349.77,388.89l15.65-21.72h2.69l9.75-15.97h16.66l-15.46,21.25h-2.66l-10.44,16.44H349.77ZM376.51,388.89l-10.37-17.02h-1.34l-14.56-20.67h17.94l9.9,16.52h1.6l15.35,21.17H376.51Z"/>' +
+    '<path d="M399.43,388.89v-52.1h23.43q8.52,0,14.41,4.88t5.9,13.39q0,7.35-5.37,12.19-5.37,4.84-13.52,4.84h-18.59v-10.66h15.35q2.22,0,3.79-1.48,1.56-1.47,1.56-3.8,0-2-1.49-3.48-1.49-1.47-3.64-1.47h-5.09v37.69H399.43ZM428.87,388.89l-14.92-22.84,17.5-.37,16.66,23.21H428.87Z"/>' +
+    '</g>' +
+    '<rect fill="url(#flxrFullGrad)" x="80.19" y="315.35" width="161.3" height="161.3" rx="23.69" ry="23.69"/>' +
+    '<rect fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="6.74" x="104.43" y="359.6" width="29.68" height="76.9"/>' +
+    '<rect fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="6.74" x="147.34" y="359.6" width="29.68" height="76.9"/>' +
+    '<rect fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="6.74" x="190.25" y="359.6" width="29.68" height="76.9"/>' +
+    '</svg>';
+  hb.appendChild(logoWrap);
+
+  var intro = document.createElement('p');
+  intro.className = 'h-intro';
+  intro.textContent = L('FLxR Studio est un outil dédié à la création du squelette structurel HTML et CSS d’une page Web. Concentrez-vous sur l’architecture sémantique, les dimensions et la mise en page Flexbox avant d’appliquer votre habillage graphique.');
+  hb.appendChild(intro);
+
+  var stepsWrap = document.createElement('div');
+  stepsWrap.className = 'h-steps';
+  var steps = [
+    ['1. Construire l’arborescence', 'Utilisez « Insérer une boîte » et « Insérer du contenu » à gauche, ou double-cliquez directement dans une boîte de l’aperçu pour y ajouter des balises sémantiques (header, main, section, article, nav, etc.).'],
+    ['2. Organiser la mise en page Flexbox', 'Sélectionnez un conteneur dans l’arbre ou sur la scène, puis choisissez display: flex (ou grid) dans l’inspecteur à droite pour piloter visuellement la direction, l’alignement, le retour à la ligne et la largeur relative de chaque enfant.'],
+    ['3. Adapter aux largeurs d’écran (Responsive)', 'Basculez entre Mobile, Tablette, Portable, Bureau et Pleine largeur dans la barre supérieure, ou sélectionnez un point de rupture (≤ 1024px, ≤ 768px, ≤ 480px) dans l’inspecteur pour surcharger le comportement Flexbox sur mobile.'],
+    ['4. Exporter un code propre et prêt à l’emploi', 'Cliquez sur « Exporter le HTML » et « Exporter le CSS » pour récupérer votre squelette sémantique et sa feuille de style responsive avec les requêtes @media correspondantes.']
+  ];
+  steps.forEach(function (st, idx) {
+    var row = document.createElement('div');
+    row.className = 'h-step';
+    var num = document.createElement('div');
+    num.className = 'h-num';
+    num.textContent = (idx + 1);
+    var txt = document.createElement('div');
+    var title = document.createElement('strong');
+    title.textContent = L(st[0]).replace(/^\d+\.\s*/, '');
+    var desc = document.createElement('span');
+    desc.textContent = L(st[1]);
+    txt.appendChild(title);
+    txt.appendChild(desc);
+    row.appendChild(num);
+    row.appendChild(txt);
+    stepsWrap.appendChild(row);
+  });
+  hb.appendChild(stepsWrap);
+
+  var flexBox = document.createElement('div');
+  flexBox.className = 'h-flex-box';
+  var flexTitle = document.createElement('h3');
+  flexTitle.textContent = L('Comment fonctionne Flexbox ?');
+  flexBox.appendChild(flexTitle);
+
+  var flexList = document.createElement('ul');
+  flexList.className = 'h-flex-list';
+  [
+    'Parent (conteneur) vs Enfants (éléments) : appliquez display: flex sur une boîte parente (ex. header, section, div) pour contrôler automatiquement la disposition de ses enfants directs.',
+    'Direction (flex-direction) : choisissez row pour aligner les enfants côte à côte horizontalement, ou column pour les empiler verticalement.',
+    'Axe principal (justify-content) : répartit l’espace le long de la direction choisie (début, centre, fin, ou espacement égal avec space-between / space-around).',
+    'Axe secondaire (align-items) : aligne les enfants perpendiculairement à la direction (ex. centrer verticalement les éléments d’un header).',
+    'Retour à la ligne (flex-wrap) et largeur : activez wrap et attribuez une fraction de largeur (ex. 1/3 ou 1/2) aux enfants pour créer des grilles multi-colonnes fluides.'
+  ].forEach(function (itemKey) {
+    var li = document.createElement('li');
+    var txt = L(itemKey);
+    var sep = txt.indexOf(' : ');
+    if (sep > 0) {
+      li.innerHTML = '<strong>' + esc(txt.slice(0, sep)) + ' :</strong> ' + esc(txt.slice(sep + 3));
+    } else {
+      li.textContent = txt;
+    }
+    flexList.appendChild(li);
+  });
+  flexBox.appendChild(flexList);
+
+  var demoWrap = document.createElement('div');
+  demoWrap.className = 'h-flex-demo';
+  var demoTitle = document.createElement('div');
+  demoTitle.className = 'h-flex-demo-title';
+  demoTitle.textContent = L('Exemple concret : 3 articles côte à côte sur Tablette, empilés sur Mobile');
+  demoWrap.appendChild(demoTitle);
+
+  var lblTab = esc(L('Tablette (768px) — direction : row'));
+  var lblMob = esc(L('Mobile (≤ 480px) — direction : column'));
+
+  var svgDemo = document.createElement('div');
+  svgDemo.innerHTML =
+    '<svg class="h-flex-diagram" viewBox="0 0 540 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + demoTitle.textContent + '">' +
+      /* Tablet side (left) */
+      '<text x="16" y="20" fill="currentColor" font-size="11.5" font-weight="650">' + lblTab + '</text>' +
+      '<rect x="16" y="30" width="316" height="142" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>' +
+      '<rect x="26" y="38" width="54" height="15" rx="4" fill="#F49200"/>' +
+      '<text x="32" y="49" fill="#1A1100" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">section</text>' +
+      /* 3 side-by-side articles */
+      '<rect x="28" y="62" width="92" height="96" rx="7" fill="#F49200" fill-opacity="0.16" stroke="#F49200" stroke-width="1.5"/>' +
+      '<rect x="28" y="62" width="48" height="14" rx="3" fill="#F49200"/>' +
+      '<text x="33" y="72" fill="#1A1100" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="8.5" font-weight="700">article</text>' +
+      '<text x="74" y="116" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">1</text>' +
+
+      '<rect x="128" y="62" width="92" height="96" rx="7" fill="#F49200" fill-opacity="0.16" stroke="#F49200" stroke-width="1.5"/>' +
+      '<rect x="128" y="62" width="48" height="14" rx="3" fill="#F49200"/>' +
+      '<text x="133" y="72" fill="#1A1100" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="8.5" font-weight="700">article</text>' +
+      '<text x="174" y="116" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">2</text>' +
+
+      '<rect x="228" y="62" width="92" height="96" rx="7" fill="#F49200" fill-opacity="0.16" stroke="#F49200" stroke-width="1.5"/>' +
+      '<rect x="228" y="62" width="48" height="14" rx="3" fill="#F49200"/>' +
+      '<text x="233" y="72" fill="#1A1100" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="8.5" font-weight="700">article</text>' +
+      '<text x="274" y="116" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">3</text>' +
+
+      /* Transition arrow */
+      '<path d="M344 101 H366 M360 95 L366 101 L360 107" fill="none" stroke="#F49200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+
+      /* Mobile side (right) */
+      '<text x="378" y="20" fill="currentColor" font-size="11.5" font-weight="650">' + lblMob + '</text>' +
+      '<rect x="378" y="30" width="146" height="142" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>' +
+      '<rect x="386" y="37" width="54" height="14" rx="4" fill="#F49200"/>' +
+      '<text x="392" y="47" fill="#1A1100" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">section</text>' +
+
+      /* 3 stacked articles */
+      '<rect x="388" y="57" width="126" height="32" rx="6" fill="#F49200" fill-opacity="0.16" stroke="#F49200" stroke-width="1.5"/>' +
+      '<rect x="388" y="57" width="46" height="13" rx="3" fill="#F49200"/>' +
+      '<text x="392" y="66.5" fill="#1A1100" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700">article</text>' +
+      '<text x="466" y="77" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="600">1</text>' +
+
+      '<rect x="388" y="95" width="126" height="32" rx="6" fill="#F49200" fill-opacity="0.16" stroke="#F49200" stroke-width="1.5"/>' +
+      '<rect x="388" y="95" width="46" height="13" rx="3" fill="#F49200"/>' +
+      '<text x="392" y="104.5" fill="#1A1100" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700">article</text>' +
+      '<text x="466" y="115" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="600">2</text>' +
+
+      '<rect x="388" y="133" width="126" height="32" rx="6" fill="#F49200" fill-opacity="0.16" stroke="#F49200" stroke-width="1.5"/>' +
+      '<rect x="388" y="133" width="46" height="13" rx="3" fill="#F49200"/>' +
+      '<text x="392" y="142.5" fill="#1A1100" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700">article</text>' +
+      '<text x="466" y="153" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="600">3</text>' +
+    '</svg>';
+  demoWrap.appendChild(svgDemo);
+  flexBox.appendChild(demoWrap);
+  flexBox.appendChild(flexList);
+  hb.appendChild(flexBox);
+
+  var keysWrap = document.createElement('div');
+  keysWrap.className = 'h-keys';
+  [
+    ['Double-clic : insérer dans la boîte'],
+    ['Ctrl/Cmd + Z : annuler'],
+    ['Échap : fermer les menus']
+  ].forEach(function (k) {
+    var parts = L(k[0]).split(' : ');
+    var badge = document.createElement('span');
+    badge.className = 'h-key';
+    if (parts.length === 2) {
+      badge.innerHTML = '<kbd>' + esc(parts[0]) + '</kbd> ' + esc(parts[1]);
+    } else {
+      badge.textContent = L(k[0]);
+    }
+    keysWrap.appendChild(badge);
+  });
+  hb.appendChild(keysWrap);
+}
+
+$('bHelp').onclick = function (e) { e.stopPropagation(); buildHelp(); $('ovh').hidden = false; };
+$('hx').onclick = function () { $('ovh').hidden = true; };
+$('ovh').onclick = function (e) { if (e.target === $('ovh')) $('ovh').hidden = true; };
+
+applyLang();
+setTheme(THEME, true);
+insert(TAGS[0]);
+insert(TAGS[1]);
+HIST = [];
+FUT = [];
+updBtns();
+S.sel = find("body").id;
+refresh(true);
+</script>
+</body>
+</html>
