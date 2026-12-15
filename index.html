@@ -1360,6 +1360,7 @@ main.app.focus > .col:last-child {
         <div class="m-sep"></div>
         <button type="button" id="mExpHtml"><span data-i="Exporter le HTML">Exporter le HTML</span></button>
         <button type="button" id="mExpCss"><span data-i="Exporter le CSS">Exporter le CSS</span></button>
+        <button type="button" id="mExpFigma"><span data-i="Exporter vers Figma">Exporter vers Figma</span></button>
       </div>
     </div>
     <div class="m-item">
@@ -1492,6 +1493,8 @@ var DICT = [
   ['Rétablir (Ctrl+Maj+Z)', 'Redo (Ctrl+Shift+Z)', 'Refazer (Ctrl+Shift+Z)'],
   ['Exporter le HTML', 'Export HTML', 'Exportar HTML'],
   ['Exporter le CSS', 'Export CSS', 'Exportar CSS'],
+  ['Exporter vers Figma', 'Export to Figma', 'Exportar para o Figma'],
+  ['Fichier Figma (.svg) exporté avec les 4 formats d’écran', 'Figma file (.svg) exported with all 4 screen sizes', 'Arquivo Figma (.svg) exportado com os 4 formatos de tela'],
   ['Aide', 'Help', 'Ajuda'],
   ['Guide d’utilisation — FLxR Studio', 'User Guide — FLxR Studio', 'Guia de Uso — FLxR Studio'],
   ['Préférences', 'Preferences', 'Preferências'],
@@ -3081,10 +3084,135 @@ $('mOpen').onclick = function () { closeTopMenus(); $('fileOpenInput').click(); 
 $('mSave').onclick = function () { closeTopMenus(); saveProject(); };
 $('mExpHtml').onclick = function () { closeTopMenus(); $('bHtml').click(); };
 $('mExpCss').onclick = function () { closeTopMenus(); $('bCss').click(); };
+$('mExpFigma').onclick = function () { closeTopMenus(); exportToFigma(); };
 $('mUndo').onclick = function () { closeTopMenus(); undo(); };
 $('mRedo').onclick = function () { closeTopMenus(); redo(); };
 $('mDup').onclick = function () { closeTopMenus(); duplicateSelected(); };
 $('mDel').onclick = function () { closeTopMenus(); delSelection(); };
+
+function svgEsc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderFigmaArtboard(widthPx, artLabel, offsetX) {
+  var bodyNode = find('body');
+  if (!bodyNode) return { svg: '', height: 600 };
+
+  var host = document.createElement('div');
+  host.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + widthPx + 'px;min-height:600px;background:#ffffff;color:#111111;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;box-sizing:border-box;';
+
+  var domMap = [];
+  function buildOffscreen(n, d) {
+    var ph = PH.hasOwnProperty(n.t);
+    var el = document.createElement(!ph && (TX[n.t] || REAL[n.t]) ? n.t : 'div');
+    el.style.boxSizing = 'border-box';
+    el.style.position = 'relative';
+    el.style.background = blockBg(n, d);
+    if (n.kids.length) el.style.padding = '14px';
+    if (ph) phStyle(el, n);
+    if (!n.kids.length && !TX[n.t] && !ph) el.style.minHeight = '44px';
+    var st = resolvedStyle(n, widthPx);
+    for (var k in st) if (st[k]) el.style.setProperty(k, st[k]);
+    if (TX[n.t]) el.appendChild(document.createTextNode(n.text));
+    else if (ph) el.appendChild(document.createTextNode(phText(n)));
+    domMap.push({ node: n, el: el, depth: d });
+    n.kids.forEach(function (k) {
+      var childEl = buildOffscreen(S.nodes[k], d + 1);
+      if (childEl) el.appendChild(childEl);
+    });
+    return el;
+  }
+
+  var rootEl = buildOffscreen(bodyNode, 1);
+  host.appendChild(rootEl);
+  document.body.appendChild(host);
+
+  var hostRect = host.getBoundingClientRect();
+  var boardH = Math.max(600, Math.ceil(hostRect.height));
+  var layers = [];
+
+  layers.push('<g id="' + svgEsc(artLabel) + '" transform="translate(' + offsetX + ', 56)">');
+  layers.push('  <text x="0" y="-16" fill="#1C1B18" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="700">' + svgEsc(artLabel) + '</text>');
+  layers.push('  <rect x="0" y="0" width="' + widthPx + '" height="' + boardH + '" fill="#FFFFFF" stroke="#D4D2CC" stroke-width="1"/>');
+
+  domMap.forEach(function (item) {
+    var n = item.node, el = item.el;
+    var r = el.getBoundingClientRect();
+    var x = +(r.left - hostRect.left).toFixed(1);
+    var y = +(r.top - hostRect.top).toFixed(1);
+    var w = +Math.max(1, r.width).toFixed(1);
+    var h = +Math.max(1, r.height).toFixed(1);
+    var bg = blockBg(n, item.depth);
+    var layerName = label(n);
+
+    layers.push('  <g id="' + svgEsc(layerName) + '">');
+    layers.push('    <rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + svgEsc(bg) + '" stroke="#000000" stroke-opacity="0.22" stroke-width="1"/>');
+
+    var badgeW = Math.max(30, n.t.length * 6.5 + 10);
+    layers.push('    <rect x="' + x + '" y="' + y + '" width="' + badgeW.toFixed(1) + '" height="16" fill="#F49200"/>');
+    layers.push('    <text x="' + (x + 5).toFixed(1) + '" y="' + (y + 11.5).toFixed(1) + '" fill="#1A1100" font-family="Menlo, monospace" font-size="10" font-weight="700">' + svgEsc(n.t) + '</text>');
+
+    var txt = '';
+    if (TX[n.t] && !n.kids.length) txt = n.text || '';
+    else if (PH.hasOwnProperty(n.t)) txt = phText(n);
+    if (txt) {
+      var tx = +(x + 10).toFixed(1);
+      var ty = +(y + Math.min(h - 6, 30)).toFixed(1);
+      layers.push('    <text x="' + tx + '" y="' + ty + '" fill="#1C1B18" font-family="Inter, -apple-system, sans-serif" font-size="13">' + svgEsc(txt.slice(0, 120)) + '</text>');
+    }
+    layers.push('  </g>');
+  });
+
+  layers.push('</g>');
+  document.body.removeChild(host);
+  return { svg: layers.join('\n'), height: boardH };
+}
+
+function exportToFigma() {
+  if (!find('body')) {
+    showToast(L('ajoutez body d’abord'));
+    return;
+  }
+  var screens = [
+    { w: 375, name: L('Mobile') + ' — 375px' },
+    { w: 768, name: L('Tablette') + ' — 768px' },
+    { w: 1024, name: L('Portable') + ' — 1024px' },
+    { w: 1440, name: L('Bureau') + ' — 1440px' }
+  ];
+  var gap = 80;
+  var curX = 40;
+  var maxH = 600;
+  var boards = [];
+
+  screens.forEach(function (sc) {
+    var res = renderFigmaArtboard(sc.w, sc.name, curX);
+    boards.push(res.svg);
+    if (res.height > maxH) maxH = res.height;
+    curX += sc.w + gap;
+  });
+
+  var totalW = curX - gap + 40;
+  var totalH = maxH + 100;
+  var docTitle = $('pgTitle').value || L('Ma page');
+  var fullSvg = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + totalW + '" height="' + totalH + '" viewBox="0 0 ' + totalW + ' ' + totalH + '">\n' +
+    '  <title>' + svgEsc(docTitle) + ' — Figma</title>\n' +
+    '  <rect x="0" y="0" width="' + totalW + '" height="' + totalH + '" fill="#E9E8E4"/>\n' +
+    boards.join('\n') + '\n' +
+    '</svg>';
+
+  var base = docTitle.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '') || 'maquette';
+  var blob = new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = base + '-figma.svg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  showToast(L('Fichier Figma (.svg) exporté avec les 4 formats d’écran'));
+}
 
 function setVW(w, fromInput, fromBp) {
   VIEWPORT_W = w || 0;
