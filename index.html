@@ -588,6 +588,33 @@ main.app.focus > .col:last-child {
   white-space: nowrap;
 }
 
+.row .tw {
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 16px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.78;
+}
+
+.row .tw:hover:not(:disabled) {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.row .tw:disabled {
+  opacity: 0.24;
+  cursor: default;
+}
+
 .row .t-acts {
   margin-left: auto;
   display: inline-flex;
@@ -1506,6 +1533,8 @@ var DICT = [
   ['Descendre', 'Move down', 'Mover para baixo'],
   ['Désindenter (sortir du parent)', 'Outdent (move to parent)', 'Recuar (sair do pai)'],
   ['Indenter (entrer dans le bloc précédent)', 'Indent (move into previous sibling)', 'Avançar (entrar no bloco anterior)'],
+  ['Masquer le contenu', 'Hide contents', 'Ocultar conteúdo'],
+  ['Afficher le contenu', 'Show contents', 'Mostrar conteúdo'],
   ['L’aperçu apparaîtra ici.', 'The preview will appear here.', 'A pré-visualização aparecerá aqui.'],
   ['Sélectionnez une boîte pour modifier sa structure.', 'Select a box to edit its layout.', 'Selecione uma caixa para editar seu layout.'],
   ['Point de rupture (Responsive)', 'Breakpoint (Responsive)', 'Ponto de quebra (Responsivo)'],
@@ -1853,6 +1882,7 @@ PROPS.forEach(function (p) { if (p.length > 1) KEEP[p[0]] = 1; });
 for (var dk in DEF) for (var dp in DEF[dk]) if (!KEEP[dp]) delete DEF[dk][dp];
 
 var S = { nodes: {}, root: null, sel: null, multi: [], n: 0, counts: {} };
+var TREE_CLOSED = {};
 var ACTIVE_BP = 'base';
 var VIEWPORT_W = 0;
 var BPS = [
@@ -2309,11 +2339,30 @@ function renderTree() {
     return;
   }
   (function walk(id, d) {
-    var n = S.nodes[id], r = document.createElement("div");
+    var n = S.nodes[id], hasKids = n.kids.length > 0, isClosed = hasKids && !!TREE_CLOSED[id];
+    var r = document.createElement("div");
     r.className = "row" + (S.sel === id ? " sel" : "") + (isMultiSel(id) ? " msel" : "");
     r.setAttribute("role", "treeitem");
+    if (hasKids) r.setAttribute("aria-expanded", isClosed ? "false" : "true");
     r.setAttribute("aria-selected", isMultiSel(id) ? "true" : "false");
-    r.style.paddingLeft = (8 + d * 12) + "px";
+    r.style.paddingLeft = (6 + d * 12) + "px";
+
+    var tw = document.createElement("button");
+    tw.type = "button";
+    tw.className = "tw";
+    tw.textContent = isClosed ? "▸" : "▾";
+    tw.disabled = !hasKids;
+    if (hasKids) {
+      var twLbl = L(isClosed ? "Afficher le contenu" : "Masquer le contenu");
+      tw.title = twLbl;
+      tw.setAttribute("aria-label", twLbl);
+      tw.onclick = function (e) {
+        e.stopPropagation();
+        TREE_CLOSED[id] = !TREE_CLOSED[id];
+        renderTree();
+      };
+    }
+    r.appendChild(tw);
 
     var sw = document.createElement("span");
     sw.style.cssText = "width:9px;height:9px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.22);background:" + blockBg(n, d);
@@ -2357,7 +2406,9 @@ function renderTree() {
     r.appendChild(acts);
     r.onclick = function (e) { selectNode(id, e.shiftKey); refresh(true); };
     el.appendChild(r);
-    n.kids.forEach(function (k) { walk(k, d + 1); });
+    if (!isClosed) {
+      n.kids.forEach(function (k) { walk(k, d + 1); });
+    }
   })(S.root, 0);
 }
 
